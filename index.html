@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Principal para Google Search -->
+  <title>Doce Elena | Cookies e Biscoitos Artesanais — Taquara Doce, Jacarepaguá</title>
+  <meta name="description" content="Doce Elena Confeitaria por Isabel Gonçalves e Elena Gonçalves. Cookies e biscoitos artesanais com afeto na Taquara, Jacarepaguá (RJ). Encomendas e fornadas frescas." />
+  <meta name="keywords" content="Doce Elena, Isabel Gonçalves, Elena Gonçalves, biscoitos, cookies artesanais, Taquara doce, confeitaria Taquara, doces Jacarepaguá, biscoitos caseiros RJ, doceelena__" />
+  <meta name="author" content="Isabel Gonçalves — Doce Elena Confeitaria" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow" />
+  <link rel="canonical" href="https://zacode-tech.github.io/doce-elena/" />
+
+  <!-- Geo Tags (Taquara, Jacarepaguá - Rio de Janeiro) -->
+  <meta name="geo.region" content="BR-RJ" />
+  <meta name="geo.placename" content="Taquara, Jacarepaguá, Rio de Janeiro" />
+
+  <!-- Open Graph / Redes Sociais -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Doce Elena Confeitaria" />
+  <meta property="og:title" content="Doce Elena — Cookies & Biscoitos Artesanais | Taquara Doce" />
+  <meta property="og:description" content="Cookies e biscoitos artesanais feitos com afeto por Isabel Gonçalves e Elena Gonçalves na Taquara, Jacarepaguá." />
+  <meta property="og:url" content="https://zacode-tech.github.io/doce-elena/" />
+  <meta property="og:image" content="https://zacode-tech.github.io/doce-elena/img/logo.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Doce Elena | Cookies e Biscoitos Artesanais — Taquara" />
+  <meta name="twitter:description" content="Confeitaria artesanal por Isabel Gonçalves e Elena Gonçalves na Taquara, Jacarepaguá." />
+  <meta name="twitter:image" content="https://zacode-tech.github.io/doce-elena/img/logo.png" />
+
+  <link rel="icon" type="image/png" href="./favicon.png" />
+
+  <!-- Dados Estruturados Schema.org (JSON-LD) para Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Bakery",
+        "@id": "https://zacode-tech.github.io/doce-elena/#confeitaria",
+        "name": "Doce Elena Confeitaria",
+        "alternateName": [
+          "Doce Elena",
+          "Doce Elena Biscoitos",
+          "Doce Elena Cookies",
+          "Taquara Doce"
+        ],
+        "description": "Confeitaria artesanal de cookies e biscoitos caseiros feitos com afeto na Taquara, Jacarepaguá, Rio de Janeiro, por Isabel Gonçalves e Elena Gonçalves.",
+        "url": "https://zacode-tech.github.io/doce-elena/",
+        "logo": "https://zacode-tech.github.io/doce-elena/img/logo.png",
+        "image": "https://zacode-tech.github.io/doce-elena/img/logo.png",
+        "telephone": "+55-24-99317-6270",
+        "servesCuisine": ["Confeitaria", "Cookies Artesanais", "Biscoitos", "Doces Caseiros"],
+        "priceRange": "$$",
+        "founder": [
+          {
+            "@type": "Person",
+            "name": "Isabel Gonçalves"
+          },
+          {
+            "@type": "Person",
+            "name": "Elena Gonçalves"
+          }
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Rio de Janeiro",
+          "addressRegion": "RJ",
+          "addressCountry": "BR",
+          "streetAddress": "Taquara, Jacarepaguá"
+        },
+        "areaServed": [
+          { "@type": "Place", "name": "Taquara, Rio de Janeiro" },
+          { "@type": "Place", "name": "Jacarepaguá, Rio de Janeiro" }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/doceelena__"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://zacode-tech.github.io/doce-elena/#website",
+        "url": "https://zacode-tech.github.io/doce-elena/",
+        "name": "Doce Elena — Isabel Gonçalves & Elena Gonçalves",
+        "inLanguage": "pt-BR",
+        "publisher": {
+          "@id": "https://zacode-tech.github.io/doce-elena/#confeitaria"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      const p = new URLSearchParams(location.search);
+      const t = p.get('tema');
+      if (t) document.documentElement.dataset.tema = t;
+      if (p.has('pronto')) document.documentElement.classList.add('sem-loader');
+    })();
+  </script>
+  <style>
+    html, body { margin: 0; padding: 0; background: var(--cor-fria, #5C3A21); }
+    .sem-loader #loader { display: none !important; }
+    #loader [data-passo] { opacity: 0; }
+    #loader .legenda span { display: none; }
+    #loader .legenda span:first-child { display: inline; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/tokens.css" />
+  <link rel="stylesheet" href="/src/styles/base.css" />
+  <link rel="stylesheet" href="/src/styles/sections.css" />
+</head>
+<body>
+
+  <!-- SELO CURSOR -->
+  <div id="selo-cursor" aria-hidden="true">Fornada!</div>
+
+  <!-- 00 — ABERTURA -->
+  <section id="loader" aria-label="Carregando Doce Elena">
+    <div class="loader-miolo">
+      <svg class="cookie-svg" viewBox="0 0 220 220" width="200" height="200" fill="none">
+        <g data-passo="1" data-jeito="sobe">
+          <circle cx="110" cy="120" r="68" fill="#D99B52" stroke="#16181B" stroke-width="6"/>
+        </g>
+        <g data-passo="2" data-jeito="estala">
+          <circle cx="85" cy="105" r="7" fill="#3B2314"/>
+          <circle cx="132" cy="100" r="8" fill="#3B2314"/>
+          <circle cx="105" cy="132" r="7" fill="#3B2314"/>
+          <circle cx="138" cy="138" r="6" fill="#3B2314"/>
+          <circle cx="82" cy="142" r="6" fill="#3B2314"/>
+        </g>
+        <g data-passo="3" data-jeito="cai">
+          <path d="M62 115 Q110 135 158 115" stroke="#FFF7FA" stroke-width="8" stroke-linecap="round"/>
+        </g>
+        <g data-passo="4" data-jeito="desce">
+          <path d="M110 54 C92 34, 72 48, 92 62 C76 74, 88 86, 106 66" fill="#F4B8CC" stroke="#16181B" stroke-width="4"/>
+          <path d="M110 54 C128 34, 148 48, 128 62 C144 74, 132 86, 114 66" fill="#F4B8CC" stroke="#16181B" stroke-width="4"/>
+          <circle cx="110" cy="58" r="8" fill="#E889A8" stroke="#16181B" stroke-width="4"/>
+        </g>
+      </svg>
+      <p class="legenda titulo-gótico">
+        <span>Preparando a massa…</span>
+        <span>Colocando gotas de chocolate…</span>
+        <span>Recheando com afeto…</span>
+        <span>Saindo do forno!</span>
+      </p>
+    </div>
+    <svg class="loader-onda" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,0 L1440,0 L1440,60 Q1080,130 720,60 T0,60 Z" fill="currentColor"/>
+    </svg>
+  </section>
+
+  <!-- NAV FIXA -->
+  <header class="nav-topo">
+    <a href="#hero" class="logo-pilula">
+      <img src="./img/logo.png" alt="Logo Doce Elena" class="logo-mini-img" onerror="this.style.display='none'" />
+      DOCE ELENA
+    </a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#cardapio" class="pilula-nav" style="--rot: -4deg">Biscoitos & Cookies</a>
+      <a href="#dia" class="pilula-nav" style="--rot: 3deg">Fornadas</a>
+      <a href="#fecho" class="pilula-nav" style="--rot: -2deg">Encomendas</a>
+    </nav>
+    <a href="https://wa.me/5524993176270?text=Oi!%20Vim%20pelo%20site%20da%20Doce%20Elena%20e%20quero%20pedir%20cookies%20e%20biscoitos!" target="_blank" rel="noopener" class="btn-escuro btn-pedir">
+      Pedir agora
+    </a>
+  </header>
+
+  <main id="conteudo">
+    <!-- 01 — HERO -->
+    <section id="hero" data-forma="confete">
+      <canvas id="canvas-tras" class="canvas-confete"></canvas>
+
+      <div class="moldura-cartaz" aria-hidden="true">
+        <div class="linha-vert esq">
+          <span>01 — 06</span>
+          <span>COOKIES · BISCOITOS · RED VELVET</span>
+        </div>
+        <div class="linha-vert dir">
+          <span>Isabel Gonçalves &amp; Elena Gonçalves</span>
+          <span>Taquara Doce · Jacarepaguá</span>
+        </div>
+      </div>
+
+      <div class="hero-palco">
+        <h1 class="hero-titulo titulo-gótico" data-fit aria-label="DOCE ELENA">
+          <span>D</span><span>O</span><span>C</span><span>E</span><span>&nbsp;</span><span>E</span><span>L</span><span>E</span><span>N</span><span>A</span>
+        </h1>
+
+        <span class="etiqueta-inclinada">Cookies &amp; Biscoitos Artesanais</span>
+
+        <canvas id="canvas-meio" class="canvas-confete"></canvas>
+
+        <div class="hero-recortes">
+          <div class="recorte-item recorte-esq" data-arrasta data-speed="0.15" data-rot="14">
+            <div class="placeholder-recorte">🥄</div>
+          </div>
+
+          <div class="recorte-item recorte-prato" data-speed="-0.08" data-rot="-7">
+            <img src="./img/tabua-cookies.png" alt="Tábua de cookies e biscoitos artesanais Doce Elena" onerror="this.src='./img/logo.png'; this.classList.add('logo-fallback');" />
+          </div>
+
+          <div class="recorte-item recorte-dir" data-arrasta data-speed="0.22" data-rot="-14">
+            <div class="placeholder-recorte">🍫</div>
+          </div>
+        </div>
+
+        <div class="selo-giratorio" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <defs>
+              <path id="circulo-selo" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+            </defs>
+            <text font-size="10.2" font-weight="700" letter-spacing="1.4">
+              <textPath href="#circulo-selo">TAQUARA DOCE • BISCOITOS &amp; COOKIES •</textPath>
+            </text>
+          </svg>
+          <span class="selo-centro">🎀</span>
+        </div>
+      </div>
+
+      <canvas id="canvas-frente" class="canvas-confete"></canvas>
+
+      <div class="hero-rodape">
+        <p class="hero-desc">
+          Confeitaria artesanal por <strong>Isabel Gonçalves</strong> e <strong>Elena Gonçalves</strong>. Biscoitos e cookies amanteigados feitos com afeto na Taquara, Jacarepaguá.
+        </p>
+        <div class="hero-cta-grupo">
+          <span class="status-loja"><i class="pulso"></i> Encomendas abertas hoje</span>
+          <a href="#cardapio" class="btn-creme">Ver cardápio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 — FAIXAS CRUZADAS -->
+    <section id="faixas" aria-label="Sabores da Doce Elena">
+      <div class="faixa-trilho faixa-escura" data-dir="1">
+        <div class="faixa-conteudo">
+          <span>Doce Elena</span><i class="mini-doce">🎀</i>
+          <span>Cookies &amp; Biscoitos</span><i class="mini-doce">🍪</i>
+          <span>Red Velvet</span><i class="mini-doce">❤️</i>
+          <span>Taquara Doce</span><i class="mini-doce">📍</i>
+          <span>Nutella Cremosa</span><i class="mini-doce">🍫</i>
+          <span>Doce de Leite</span><i class="mini-doce">🍮</i>
+        </div>
+      </div>
+      <div class="faixa-trilho faixa-creme" data-dir="-1">
+        <div class="faixa-conteudo">
+          <span>Isabel Gonçalves</span><i class="mini-doce">✨</i>
+          <span>Elena Gonçalves</span><i class="mini-doce">🤎</i>
+          <span>Taquara · Jacarepaguá</span><i class="mini-doce">🔥</i>
+          <span>Biscoitos Artesanais</span><i class="mini-doce">🍪</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — O DIA NA DOCE ELENA -->
+    <section id="dia" aria-label="Rotina da confeitaria">
+      <div class="dia-container">
+        <div class="dia-esquerda">
+          <div class="dia-textos">
+            <article class="dia-bloco ativo" data-cor="fria" data-texto="papel">
+              <h2 class="dia-hora titulo-gótico">08h</h2>
+              <h3>A massa descansa</h3>
+              <p>Manteiga batida no ponto certo, açúcar mascavo e chocolate nobre picado antes de ir para a geladeira.</p>
+            </article>
+            <article class="dia-bloco" data-cor="papel" data-texto="tinta">
+              <h2 class="dia-hora titulo-gótico">11h</h2>
+              <h3>Primeira fornada</h3>
+              <p>Os biscoitos e cookies gelados entram no forno quente e a cozinha inteira ganha cheiro de baunilha e cacau.</p>
+            </article>
+            <article class="dia-bloco" data-cor="acento" data-texto="tinta">
+              <h2 class="dia-hora titulo-gótico">15h</h2>
+              <h3>Hora do café na Taquara</h3>
+              <p>Cookies com a borda dourada e o centro derretido prontos para adoçar a tarde em Jacarepaguá.</p>
+            </article>
+            <article class="dia-bloco" data-cor="tinta" data-texto="papel">
+              <h2 class="dia-hora titulo-gótico">20h</h2>
+              <h3>Caixas com laço rosa</h3>
+              <p>Embalados um a um com carinho por Isabel Gonçalves para entrega na Taquara e região.</p>
+            </article>
+          </div>
+
+          <div class="dia-pilulas" role="tablist">
+            <button class="pilula-hora ativa" data-idx="0">08h</button>
+            <button class="pilula-hora" data-idx="1">11h</button>
+            <button class="pilula-hora" data-idx="2">15h</button>
+            <button class="pilula-hora" data-idx="3">20h</button>
+          </div>
+        </div>
+
+        <div class="dia-direita" data-selo>
+          <div class="dia-fotos-par ativo" data-idx="0">
+            <div class="foto-polaroid-dia f1"><img src="./img/dia/01a.jpg" alt="Preparo da massa de cookies" onerror="this.parentElement.dataset.vazio='Massa artesanal'"/></div>
+            <div class="foto-polaroid-dia f2"><img src="./img/dia/01b.jpg" alt="Gotas de chocolate nobre" onerror="this.parentElement.dataset.vazio='Chocolate nobre'"/></div>
+          </div>
+          <div class="dia-fotos-par" data-idx="1">
+            <div class="foto-polaroid-dia f1"><img src="./img/dia/02a.jpg" alt="Biscoitos na assadeira" onerror="this.parentElement.dataset.vazio='Indo ao forno'"/></div>
+            <div class="foto-polaroid-dia f2"><img src="./img/dia/02b.jpg" alt="Fornada quentinha" onerror="this.parentElement.dataset.vazio='Fornada das 11h'"/></div>
+          </div>
+          <div class="dia-fotos-par" data-idx="2">
+            <div class="foto-polaroid-dia f1"><img src="./img/dia/03a.jpg" alt="Cookie recheado partido" onerror="this.parentElement.dataset.vazio='Centro derretido'"/></div>
+            <div class="foto-polaroid-dia f2"><img src="./img/dia/03b.jpg" alt="Biscoitos com café" onerror="this.parentElement.dataset.vazio='Taquara Doce'"/></div>
+          </div>
+          <div class="dia-fotos-par" data-idx="3">
+            <div class="foto-polaroid-dia f1"><img src="./img/dia/04a.jpg" alt="Embalagem Doce Elena" onerror="this.parentElement.dataset.vazio='Laço rosa'"/></div>
+            <div class="foto-polaroid-dia f2"><img src="./img/dia/04b.jpg" alt="Pedido pronto para entrega" onerror="this.parentElement.dataset.vazio='Pronto pra sair'"/></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 — PANORAMA -->
+    <section id="panorama" aria-label="Produção artesanal">
+      <div class="panorama-faixa">
+        <img src="./img/panorama.jpg" alt="Bancada e fornada Doce Elena na Taquara" class="panorama-img" onerror="this.style.display='none'" />
+        <div class="panorama-bg-fallback"></div>
+
+        <span class="etiqueta-pano" style="left: 22%">A bancada · Chocolate picado na faca</span>
+        <span class="etiqueta-pano" style="left: 54%">O forno · Biscoitos assados no ponto exato</span>
+        <span class="etiqueta-pano" style="left: 84%">O afeto · Isabel &amp; Elena Gonçalves</span>
+      </div>
+
+      <div class="panorama-overlay">
+        <span class="kicker-acento">CONFEITARIA ARTESANAL NA TAQUARA</span>
+        <h2 class="titulo-gótico panorama-titulo">Taquara Doce!</h2>
+        <p>Sem mistura pronta, sem conservante. Biscoitos e cookies caseiros assados frescos em Jacarepaguá.</p>
+      </div>
+    </section>
+
+    <!-- 05 — CARDÁPIO -->
+    <section id="cardapio" aria-label="Cardápio de biscoitos e cookies">
+      <svg class="cardapio-arco" viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path d="M0,90 Q720,0 1440,90 L1440,90 L0,90 Z" fill="currentColor"/>
+      </svg>
+
+      <div class="cardapio-palco">
+        <h2 class="cardapio-fundo-titulo titulo-gótico" data-fit>BISCOITOS</h2>
+
+        <div class="cardapio-trilho" data-selo>
+          <article class="card-doce cor-papel" style="--rot: -3deg">
+            <span class="badge-pedido">Mais pedido</span>
+            <div class="card-foto"><img src="./img/cardapio/01.jpg" alt="Cookie Tradicional Doce Elena" onerror="this.parentElement.dataset.vazio='🍪'"/></div>
+            <div class="card-info">
+              <div class="card-topo"><h3>Tradicional</h3><strong>R$ 12</strong></div>
+              <span class="card-peso">110g · unidade</span>
+              <p>Massa amanteigada de baunilha com gotas generosas de chocolate ao leite e meio amargo.</p>
+            </div>
+          </article>
+
+          <article class="card-doce cor-quente" style="--rot: 2.5deg">
+            <div class="card-foto"><img src="./img/cardapio/02.jpg" alt="Cookie Red Velvet Recheado" onerror="this.parentElement.dataset.vazio='❤️'"/></div>
+            <div class="card-info">
+              <div class="card-topo"><h3>Red Velvet</h3><strong>R$ 15</strong></div>
+              <span class="card-peso">120g · recheado</span>
+              <p>Massa aveludada vermelha com gotas de chocolate branco e recheio cremoso de brigadeiro branco.</p>
+            </div>
+          </article>
+
+          <article class="card-doce cor-acento" style="--rot: -2deg">
+            <div class="card-foto"><img src="./img/cardapio/03.jpg" alt="Cookie Duplo Cacau" onerror="this.parentElement.dataset.vazio='🍫'"/></div>
+            <div class="card-info">
+              <div class="card-topo"><h3>Duplo Cacau</h3><strong>R$ 14</strong></div>
+              <span class="card-peso">115g · unidade</span>
+              <p>Massa intensa de cacau 50% com pedaços de chocolate branco e meio amargo derretidos.</p>
+            </div>
+          </article>
+
+          <article class="card-doce cor-hero" style="--rot: 3deg">
+            <div class="card-foto"><img src="./img/cardapio/04.jpg" alt="Cookie Choco e Avelã" onerror="this.parentElement.dataset.vazio='🤎'"/></div>
+            <div class="card-info">
+              <div class="card-topo"><h3>Choco &amp; Avelã</h3><strong>R$ 16</strong></div>
+              <span class="card-peso">130g · recheado</span>
+              <p>Nossa massa clássica recheada com creme de avelã puro que escorre ao partir no meio.</p>
+            </div>
+          </article>
+
+          <article class="card-doce cor-papel" style="--rot: -2.5deg">
+            <div class="card-foto"><img src="./img/cardapio/05.jpg" alt="Cookie Doce de Leite" onerror="this.parentElement.dataset.vazio='🍮'"/></div>
+            <div class="card-info">
+              <div class="card-topo"><h3>Doce de Leite</h3><strong>R$ 15</strong></div>
+              <span class="card-peso">125g · recheado</span>
+              <p>Massa dourada com toque de canela suave e coração cremoso de doce de leite cozido.</p>
+            </div>
+          </article>
+
+          <article class="card-doce cor-quente" style="--rot: 2deg">
+            <div class="card-foto"><img src="./img/cardapio/06.jpg" alt="Caixa Presente 4 Biscoitos e Cookies" onerror="this.parentElement.dataset.vazio='🎀'"/></div>
+            <div class="card-info">
+              <div class="card-topo"><h3>Caixa 4 Cookies</h3><strong>R$ 52</strong></div>
+              <span class="card-peso">4 sabores · laço rosa</span>
+              <p>Escolha 4 sabores do cardápio na nossa caixa presenteável com laço da Doce Elena.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="cardapio-acao">
+          <a href="https://wa.me/5524993176270?text=Oi!%20Quero%20ver%20o%20card%C3%A1pio%20completo%20da%20Doce%20Elena" target="_blank" rel="noopener" class="btn-acento">
+            Pedir pelo WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 — MURAL DE CLIENTES -->
+    <section id="mural" aria-label="Clientes Doce Elena">
+      <div class="mural-topo">
+        <h2 class="titulo-gótico mural-titulo">Mural de clientes</h2>
+        <p>Cada biscoito e cookie que sai do forno é uma vitória nossa. Arraste as fotos para mexer.</p>
+      </div>
+
+      <div class="mural-mesa" data-selo>
+        <figure class="polaroid" style="--x: 6%; --y: 8%; --rot: -6deg">
+          <div class="pol-foto"><img src="./img/mural/01.jpg" alt="Cookie Red Velvet Doce Elena" onerror="this.parentElement.dataset.vazio='Cookie Red Velvet'"/></div>
+          <figcaption>“Viciada nesse Red Velvet recheado!” — <strong>@isa_girassol · Taquara</strong></figcaption>
+        </figure>
+
+        <figure class="polaroid" style="--x: 36%; --y: 4%; --rot: 4deg">
+          <div class="pol-foto"><img src="./img/mural/02.jpg" alt="Biscoitos na tábua" onerror="this.parentElement.dataset.vazio='Cookie quentinho'"/></div>
+          <figcaption>“Chegou quentinho aqui em Jacarepaguá.” — <strong>@lu.sbx · JPA</strong></figcaption>
+        </figure>
+
+        <figure class="polaroid" style="--x: 68%; --y: 10%; --rot: -4deg">
+          <div class="pol-foto"><img src="./img/mural/03.jpg" alt="Cookie partido" onerror="this.parentElement.dataset.vazio='Recheio cremoso'"/></div>
+          <figcaption>“Melhor biscoito artesanal da Taquara!” — <strong>Mariana · Taquara</strong></figcaption>
+        </figure>
+
+        <figure class="polaroid" style="--x: 14%; --y: 48%; --rot: 5deg">
+          <div class="pol-foto"><img src="./img/mural/04.jpg" alt="Cookie com chá" onerror="this.parentElement.dataset.vazio='Tarde doce'"/></div>
+          <figcaption>“Perfeito pro café da tarde com a família.” — <strong>Camila · Pechincha</strong></figcaption>
+        </figure>
+
+        <figure class="polaroid" style="--x: 46%; --y: 46%; --rot: -5deg">
+          <div class="pol-foto"><img src="./img/mural/05.jpg" alt="Caixa presente Doce Elena" onerror="this.parentElement.dataset.vazio='Presente com laço'"/></div>
+          <figcaption>“O capricho do laço rosa ganha a gente.” — <strong>Fernanda · Freguesia</strong></figcaption>
+        </figure>
+
+        <figure class="polaroid" style="--x: 74%; --y: 50%; --rot: 3deg">
+          <div class="pol-foto"><img src="./img/mural/06.jpg" alt="Fornada Doce Elena" onerror="this.parentElement.dataset.vazio='Fornada fresca'"/></div>
+          <figcaption>“Dá pra sentir o afeto em cada mordida.” — <strong>Rafael · Taquara</strong></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 07 — FAIXA E FECHO (COMANDA) -->
+    <section id="fecho" aria-label="Contato e encomendas">
+      <div class="faixa-trilho faixa-escura faixa-fecho" data-dir="1">
+        <div class="faixa-conteudo">
+          <span>Doce Elena Confeitaria</span><i class="mini-doce">🎀</i>
+          <span>Isabel Gonçalves &amp; Elena Gonçalves</span><i class="mini-doce">🤎</i>
+          <span>Taquara Doce · Jacarepaguá</span><i class="mini-doce">📍</i>
+          <span>Biscoitos &amp; Cookies Artesanais</span><i class="mini-doce">🍪</i>
+        </div>
+      </div>
+
+      <div class="fecho-grid">
+        <div class="fecho-caixa-visual">
+          <div class="caixa-ilustra">
+            <img src="./img/logo.png" alt="Doce Elena Confeitaria" class="logo-caixa-img" onerror="this.style.display='none'" />
+            <p class="titulo-gótico">Isabel &amp; Elena Gonçalves</p>
+            <small>Cookies &amp; Biscoitos Artesanais · Taquara, Jacarepaguá</small>
+          </div>
+        </div>
+
+        <div class="comanda-wrapper">
+          <div class="comanda-papel">
+            <div class="comanda-cabecalho">
+              <strong class="titulo-gótico">DOCE ELENA</strong>
+              <span>COMANDA #01 · TAQUARA DOCE</span>
+            </div>
+
+            <p class="comanda-frase">“Às vezes é difícil, mas cada cookie que sai do forno é uma vitória nossa.”</p>
+
+            <ul class="comanda-linhas">
+              <li><span>Confeiteira</span><i></i><strong>Isabel Gonçalves</strong></li>
+              <li><span>Inspiração</span><i></i><strong>Elena Gonçalves</strong></li>
+              <li><span>Bairro</span><i></i><strong>Taquara · Jacarepaguá</strong></li>
+              <li><span>Caixa 4 biscoitos</span><i></i><strong>R$ 52,00</strong></li>
+            </ul>
+
+            <div class="comanda-links">
+              <a href="https://wa.me/5524993176270" target="_blank" rel="noopener">WhatsApp: (24) 99317-6270</a>
+              <a href="https://www.instagram.com/doceelena__" target="_blank" rel="noopener">Instagram: @doceelena__</a>
+            </div>
+
+            <a href="https://wa.me/5524993176270?text=Oi!%20Gostaria%20de%20fazer%20uma%20encomenda%20na%20Doce%20Elena!" target="_blank" rel="noopener" class="btn-escuro btn-comanda">
+              Fazer encomenda
+            </a>
+
+            <p class="comanda-rodape">Obrigada por apoiar uma mãe empreendedora! 🤎<br/>© 2026 Doce Elena Confeitaria · Taquara, RJ</p>
+            <div class="comanda-picote" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fecho-assinatura">
+        <span class="titulo-gótico" data-fit>DOCE ELENA</span>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
