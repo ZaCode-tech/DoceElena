@@ -12,84 +12,99 @@
 </head>
 <body class="loading">
 
-<!-- CARREGAMENTO: ELENA 3D -->
+<!--
+  GUIA RÁPIDO DE EDIÇÃO
+  • Cookies, preços, ingredientes, taxa de entrega, WhatsApp e Pix:
+    tudo no começo do arquivo script.js (blocos "✏️ EDITE AQUI").
+  • Textos fixos (títulos, FAQ, rodapé): procure pelo comentário da seção aqui no HTML.
+  • Cores: variáveis no topo do style.css (:root).
+-->
+
+<div id="rp"></div><!-- barra de progresso de leitura -->
+
+<!-- ===== CARREGAMENTO (Elena 3D) ===== -->
 <div id="ld">
   <canvas id="cv3d" width="600" height="600"></canvas>
+  <img id="av" src="elena.jpg" alt="Elena" onerror="this.remove()">
   <p id="ldt">Elena está separando os ingredientes...</p>
   <div class="bar"><i id="bar"></i></div>
   <small id="pct">0%</small>
 </div>
 
+<!-- ===== MENU ===== -->
 <header class="nav">
   <a href="#hero" class="brand"><img src="logo.png" alt="" onerror="this.remove()"><b>DOCE ELENA</b></a>
-  <nav><a href="#sabores">Sabores</a><a href="#match">Deu Match?</a><a href="#caixa">Monte sua caixa</a><a href="#contato">Contato</a></nav>
-  <a href="#caixa" class="pill">Minha caixa <span id="cnt">0</span></a>
+  <nav><a href="#sabores">Sabores</a><a href="#match">Deu Match?</a><a href="#caixa">Monte sua caixa</a><a href="#faq">Dúvidas</a></nav>
+  <a href="#caixa" class="pill mag">Minha caixa <span id="cnt">0</span></a>
 </header>
 
-<!-- HERO -->
+<!-- ===== HERO: cookie com mordida de verdade ===== -->
 <section id="hero">
   <div class="sticky">
-    <h1 class="giant t1" id="t1">AMOR À PRIMEIRA</h1>
-    <div class="frames" id="frames">
-      <img id="f1" src="Hero1.png" alt="Cookie Doce Elena">
-      <img id="f2" src="Hero2.png" alt="">
-      <img id="f3" src="hero3.png" alt="">
-    </div>
-    <img class="fb" data-rise="180" style="left:7%;top:60%;width:110px" src="chocolate1.png" alt="">
-    <img class="fb" data-rise="240" style="left:17%;top:22%;width:90px" src="amendoim1.png" alt="">
-    <img class="fb" data-rise="210" style="right:9%;top:66%;width:105px" src="chocolate3.png" alt="">
-    <img class="fb" data-rise="260" style="right:13%;top:20%;width:80px" src="branco1.png" alt="">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <h1 class="giant t1" id="t1" data-split>AMOR À PRIMEIRA</h1>
+    <div class="frames" id="fw"><canvas id="bite" aria-label="Cookie: toque ou arraste para dar mordidas"></canvas></div>
+    <!-- ingredientes voando: data-rise = quanto sobe no scroll, --x/--y/--r = movimento, --d = duração -->
+    <div class="fb" data-rise="200" data-ox="-160" style="left:6%;top:60%;width:110px"><img class="fly" style="--x:24px;--y:-34px;--r:30deg;--d:5s" src="chocolate1.png" alt=""></div>
+    <div class="fb" data-rise="260" data-ox="-120" style="left:16%;top:22%;width:90px"><img class="fly" style="--x:-20px;--y:28px;--r:-40deg;--d:6.5s" src="amendoim1.png" alt=""></div>
+    <div class="fb" data-rise="220" data-ox="160" style="right:8%;top:66%;width:105px"><img class="fly" style="--x:-26px;--y:-30px;--r:35deg;--d:5.5s" src="chocolate3.png" alt=""></div>
+    <div class="fb" data-rise="280" data-ox="120" style="right:14%;top:20%;width:80px"><img class="fly" style="--x:22px;--y:30px;--r:-30deg;--d:7s" src="branco1.png" alt=""></div>
+    <div class="fb" data-rise="150" data-ox="-200" style="left:30%;top:80%;width:70px"><img class="fly" style="--x:30px;--y:-20px;--r:50deg;--d:6s" src="amendoim2.png" alt=""></div>
+    <div class="fb" data-rise="190" data-ox="200" style="right:28%;top:12%;width:75px"><img class="fly" style="--x:-30px;--y:24px;--r:-55deg;--d:5.2s" src="chocolate2.png" alt=""></div>
     <span class="badge">RECÉM-SAÍDO<br>DO FORNO</span>
-    <h2 class="giant t2" id="t2">MORDIDA.</h2>
-    <p class="hint">Role para abrir o cookie ↓ · Clique para morder</p>
+    <p class="typ" id="tw"></p>
+    <h2 class="giant t2" id="t2" data-split>MORDIDA.</h2>
+    <p class="hint">Role para abrir o cookie ↓ · Toque ou arraste no cookie para morder</p>
+    <button class="pill y renew" id="renew">Novo cookie 🍪</button>
   </div>
 </section>
 
-<!-- FAIXA ESCURA -->
-<section class="dark">
-  <h2 class="giant rv">QUAL É O SEU<br><span class="gold">COOKIE</span> DA SEMANA?</h2>
+<!-- ===== FAIXA ESCURA (aurora + partículas + marquee) ===== -->
+<section class="dark aurora">
+  <canvas id="pc"></canvas>
+  <h2 class="giant rv" data-split>QUAL É O SEU COOKIE DA SEMANA?</h2>
   <div class="mq"><div id="mq"></div></div>
 </section>
 
-<!-- VITRINE (preenchida pelo JS) -->
+<!-- ===== APRESENTAÇÃO DOS SABORES (gerada pelo script.js a partir da lista F) ===== -->
 <main id="sabores"></main>
 
-<!-- DROP SEMANAL -->
-<section class="drop">
+<!-- ===== DROP DA SEMANA ===== -->
+<section class="drop aurora">
   <div class="dl rv">
     <small>DROP DA SEMANA</small>
     <h2 class="giant">OS COOKIES<br>DA <span class="gold">SEMANA</span></h2>
-    <p>Toda semana a gente coloca sabores novos no forno. Quando acaba, acabou.</p>
-    <div class="cd"><div><b>--</b>dias</div><div><b>--</b>hrs</div><div><b>--</b>min</div><div><b>--</b>seg</div></div>
-    <span class="soon">EM BREVE</span>
+    <p>Toda semana a gente coloca cookies novos no forno. Quando acaba, acabou.</p>
+    <div class="cd" id="cd"><div><b>--</b>dias</div><div><b>--</b>hrs</div><div><b>--</b>min</div><div><b>--</b>seg</div></div>
+    <span class="soon" id="dsoon" hidden>EM BREVE</span>
   </div>
   <div class="dcards" id="dcards"></div>
 </section>
 
-<!-- DEU MATCH -->
+<!-- ===== DEU MATCH (estilo Tinder) ===== -->
 <section id="match">
   <div class="ml rv">
     <small>QUIZ DO SABOR</small>
     <h2 class="giant">DEU<br>MATCH?</h2>
-    <p>Arraste o card para a direita se você devoraria agora, ou para a esquerda para passar. No final, revelamos o seu crush da semana.</p>
-    <span class="soon dk">EM BREVE</span>
+    <p>Arraste o card para a <b>direita</b> se você devoraria agora, ou para a <b>esquerda</b> para passar. No final, revelamos o seu crush.</p>
+    <div class="mc"><span>Cookie <b id="mn">1</b> de <b id="mt">4</b></span><button class="lnk" id="mre">Recomeçar</button></div>
+    <div class="tray" id="tray"><span>Seus matches aparecem aqui ♥</span></div>
   </div>
   <div class="mr">
     <div class="deck" id="deck"></div>
-    <div class="stamp">EM BREVE</div>
-    <div class="sb"><button id="nope">✕</button><button id="like">♥</button></div>
+    <div class="sb"><button id="nope" aria-label="Passar">✕</button><button id="like" aria-label="Curtir">♥</button></div>
   </div>
 </section>
 
-<!-- MONTE SUA CAIXA -->
+<!-- ===== MONTE SUA CAIXA (quantidade livre, mínimo 2) ===== -->
 <section id="caixa">
   <small>MONTE SEU PEDIDO</small>
-  <h2 class="giant rv">MONTE SUA <span>CAIXA</span></h2>
-  <div class="tabs" id="tabs"></div>
+  <h2 class="giant rv" data-split>MONTE SUA CAIXA</h2>
+  <p class="mut big">Quantos cookies você quiser, a partir de 2. A cada cookie, um buraquinho novo se abre na caixa.</p>
   <div class="bx">
     <div>
       <div class="grid" id="grid"></div>
-      <p class="mut">Toque num cookie da caixa para remover</p>
+      <p class="mut">Toque num cookie da caixa para tirar um</p>
     </div>
     <div class="list" id="list"></div>
   </div>
@@ -99,16 +114,22 @@
   </div>
 </section>
 
-<!-- VIRALIZOU -->
-<section class="viral">
-  <h2 class="giant rv">VIRALIZOU<br><span class="red">DE NOVO</span></h2>
+<!-- ===== VIRALIZOU DE NOVO ===== -->
+<section class="viral aurora">
+  <h2 class="giant rv" data-split>VIRALIZOU DE NOVO</h2>
   <p class="rv">Os vídeos e as reações de quem já provou vão aparecer aqui.</p>
   <div class="fan" id="fan"></div>
-  <span class="soon">EM BREVE</span>
+  <span class="soon" id="vsoon" hidden>EM BREVE</span>
 </section>
 
-<section id="contato" class="say">
-  <h2 class="giant rv">DIFÍCIL É ESCOLHER<br>SÓ UM. <span class="gold">SEU PRÓXIMO COOKIE</span><br>ACABOU DE SAIR DO FORNO.</h2>
+<!-- ===== FRASE + FAQ (accordion) ===== -->
+<section class="say">
+  <h2 class="giant rv" data-split>DIFÍCIL É ESCOLHER SÓ UM.</h2>
+  <p class="rv">Seu próximo cookie acabou de sair do forno.</p>
+</section>
+<section id="faq">
+  <h2 class="giant rv">DÚVIDAS</h2>
+  <div class="ac" id="ac"></div>
 </section>
 
 <footer>
@@ -117,9 +138,9 @@
   <p>© 2026 Doce Elena · Taquara / Jacarepaguá, RJ · Cookies artesanais com afeto, feitos por uma mãe ♥</p>
 </footer>
 
-<!-- CHECKOUT -->
+<!-- ===== CHECKOUT ===== -->
 <div id="md" aria-hidden="true"><div class="card">
-  <button class="x" id="cl">✕</button>
+  <button class="x" id="cl" aria-label="Fechar">✕</button>
   <h3>Finalizar pedido</h3>
   <p class="mut">Compra segura · pagamento instantâneo por Pix</p>
   <div class="resumo" id="res"></div>
@@ -135,6 +156,8 @@
       <label>Número (casa ou apto)<input id="num" required></label>
       <label>Complemento<input id="comp"></label>
     </div>
+    <button type="button" class="pill ghost2 full" id="calc">Calcular entrega 🛵</button>
+    <div id="ents"></div>
     <div class="err" id="err"></div>
     <button class="pill y full">Gerar QR Code Pix →</button>
   </form>
