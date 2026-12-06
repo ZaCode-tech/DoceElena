@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Doce Elena | Confeitaria Artesanal — Cookies com Afeto</title>
-  <meta name="description" content="Cookies artesanais com afeto, feitos por uma mãe. Taquara / Jacarepaguá - RJ. Monte sua caixa e peça pelo WhatsApp!" />
+  <meta name="description" content="Cookies artesanais com afeto, feitos por uma mãe. Taquara / Jacarepaguá - RJ. Monte sua caixa e pague via PIX ou WhatsApp!" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,14 +13,166 @@
 
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="is-loading">
 
-  <!-- NAVBAR FIXA -->
+  <!-- ======================================================================
+       TELA DE CARREGAMENTO PRÉ-SITE — HISTÓRIA DA PEQUENA ELENA
+       ====================================================================== -->
+  <div class="preloader-overlay" id="preloader" aria-live="polite">
+    <div class="preloader-card">
+      <div class="preloader-brand">
+        <img src="logo.png" alt="Doce Elena" class="preloader-logo" />
+        <span>DOCE ELENA • FORNADA ARTESANAL</span>
+      </div>
+
+      <!-- Palco da Animação da Elena em 5 Etapas -->
+      <div class="elena-story-stage" id="elena-story-stage">
+        <!-- Etapa 1: Elena preparando os ingredientes -->
+        <div class="elena-scene active" data-step="0">
+          <img src="elena_step1.png" alt="" class="elena-custom-photo" onerror="this.style.display='none'" />
+          <svg class="elena-chibi-svg" viewBox="0 0 260 220" aria-hidden="true">
+            <circle cx="130" cy="110" r="95" fill="#F5E1E6" />
+            <!-- Cabelo + Laço Vermelho da Elena -->
+            <circle cx="96" cy="86" r="16" fill="#4A2B1D" />
+            <circle cx="164" cy="86" r="16" fill="#4A2B1D" />
+            <circle cx="130" cy="84" r="38" fill="#4A2B1D" />
+            <!-- Laço vermelho icônico -->
+            <path d="M114 48 C100 36, 94 58, 118 56 Z" fill="#D92638" />
+            <path d="M146 48 C160 36, 166 58, 142 56 Z" fill="#D92638" />
+            <circle cx="130" cy="53" r="6" fill="#B01727" />
+            <!-- Rostinho -->
+            <circle cx="130" cy="92" r="30" fill="#FAD2BE" />
+            <circle cx="119" cy="89" r="3.5" fill="#3B1C10" />
+            <circle cx="141" cy="89" r="3.5" fill="#3B1C10" />
+            <circle cx="113" cy="97" r="4.5" fill="#F29AA8" opacity="0.7" />
+            <circle cx="147" cy="97" r="4.5" fill="#F29AA8" opacity="0.7" />
+            <path d="M121 101 Q130 111 139 101" stroke="#7A182D" stroke-width="3" fill="none" stroke-linecap="round" />
+            <!-- Vestidinho branco com lacinhos vermelhos -->
+            <path d="M98 122 Q130 116 162 122 L172 175 L88 175 Z" fill="#FFFFFF" stroke="#E5C8CF" stroke-width="2" />
+            <path d="M123 138 L137 144 L137 138 L123 144 Z" fill="#D92638" />
+            <!-- Tigela e ingredientes -->
+            <path d="M84 156 Q130 198 176 156 Z" fill="#7A182D" />
+            <circle cx="112" cy="146" r="8" fill="#E8A91E" class="bob-item" />
+            <rect x="132" y="138" width="14" height="14" rx="3" fill="#4E2615" class="bob-item" />
+          </svg>
+        </div>
+
+        <!-- Etapa 2: Elena fazendo a massa -->
+        <div class="elena-scene" data-step="1">
+          <img src="elena_step2.png" alt="" class="elena-custom-photo" onerror="this.style.display='none'" />
+          <svg class="elena-chibi-svg" viewBox="0 0 260 220" aria-hidden="true">
+            <circle cx="130" cy="110" r="95" fill="#FAF1E4" />
+            <circle cx="96" cy="86" r="16" fill="#4A2B1D" />
+            <circle cx="164" cy="86" r="16" fill="#4A2B1D" />
+            <circle cx="130" cy="84" r="38" fill="#4A2B1D" />
+            <path d="M114 48 C100 36, 94 58, 118 56 Z" fill="#D92638" />
+            <path d="M146 48 C160 36, 166 58, 142 56 Z" fill="#D92638" />
+            <circle cx="130" cy="53" r="6" fill="#B01727" />
+            <circle cx="130" cy="92" r="30" fill="#FAD2BE" />
+            <circle cx="119" cy="89" r="3.5" fill="#3B1C10" />
+            <circle cx="141" cy="89" r="3.5" fill="#3B1C10" />
+            <path d="M120 100 Q130 112 140 100" stroke="#7A182D" stroke-width="3" fill="none" stroke-linecap="round" />
+            <path d="M98 122 Q130 116 162 122 L172 175 L88 175 Z" fill="#FFFFFF" />
+            <!-- Fouet / Colher mexendo a massa -->
+            <g class="stir-motion">
+              <line x1="145" y1="118" x2="128" y2="162" stroke="#C68B53" stroke-width="6" stroke-linecap="round" />
+              <ellipse cx="130" cy="158" rx="34" ry="12" fill="#D89B56" />
+              <circle cx="118" cy="156" r="3" fill="#3B1C10" />
+              <circle cx="138" cy="159" r="3.5" fill="#3B1C10" />
+            </g>
+            <path d="M84 156 Q130 198 176 156 Z" fill="#E8A91E" />
+          </svg>
+        </div>
+
+        <!-- Etapa 3: Elena colocando a massa no forno -->
+        <div class="elena-scene" data-step="2">
+          <img src="elena_step3.png" alt="" class="elena-custom-photo" onerror="this.style.display='none'" />
+          <svg class="elena-chibi-svg" viewBox="0 0 260 220" aria-hidden="true">
+            <circle cx="130" cy="110" r="95" fill="#F5E1E6" />
+            <!-- Forninho quente à direita -->
+            <rect x="148" y="88" width="76" height="86" rx="12" fill="#7A182D" />
+            <rect x="158" y="102" width="56" height="44" rx="6" fill="#FF9E2C" class="oven-glow" />
+            <!-- Elena segurando assadeira com luvas -->
+            <circle cx="88" cy="88" r="32" fill="#4A2B1D" />
+            <path d="M74 56 C62 46, 58 64, 78 62 Z" fill="#D92638" />
+            <path d="M102 56 C114 46, 118 64, 98 62 Z" fill="#D92638" />
+            <circle cx="88" cy="94" r="25" fill="#FAD2BE" />
+            <circle cx="82" cy="91" r="3" fill="#3B1C10" />
+            <circle cx="97" cy="91" r="3" fill="#3B1C10" />
+            <path d="M84 101 Q91 108 98 101" stroke="#7A182D" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            <path d="M64 120 L112 120 L118 174 L58 174 Z" fill="#FFFFFF" />
+            <!-- Assadeira entrando -->
+            <rect x="104" y="132" width="54" height="6" rx="3" fill="#B8C2CC" class="tray-slide" />
+            <circle cx="118" cy="128" r="6" fill="#C98848" class="tray-slide" />
+            <circle cx="136" cy="128" r="6" fill="#C98848" class="tray-slide" />
+          </svg>
+        </div>
+
+        <!-- Etapa 4: Elena com os cookies prontos e quentinhos -->
+        <div class="elena-scene" data-step="3">
+          <img src="elena_step4.png" alt="" class="elena-custom-photo" onerror="this.style.display='none'" />
+          <svg class="elena-chibi-svg" viewBox="0 0 260 220" aria-hidden="true">
+            <circle cx="130" cy="110" r="95" fill="#FFF3D6" />
+            <circle cx="130" cy="84" r="38" fill="#4A2B1D" />
+            <path d="M114 48 C100 36, 94 58, 118 56 Z" fill="#D92638" />
+            <path d="M146 48 C160 36, 166 58, 142 56 Z" fill="#D92638" />
+            <circle cx="130" cy="53" r="6" fill="#B01727" />
+            <circle cx="130" cy="92" r="30" fill="#FAD2BE" />
+            <circle cx="119" cy="89" r="3.5" fill="#3B1C10" />
+            <circle cx="141" cy="89" r="3.5" fill="#3B1C10" />
+            <path d="M119 100 Q130 113 141 100" stroke="#7A182D" stroke-width="3" fill="none" stroke-linecap="round" />
+            <path d="M98 122 Q130 116 162 122 L172 175 L88 175 Z" fill="#FFFFFF" />
+            <!-- Torre de cookies prontos saindo fumacinha -->
+            <ellipse cx="130" cy="166" rx="34" ry="10" fill="#B56E32" />
+            <ellipse cx="130" cy="154" rx="32" ry="10" fill="#C98242" />
+            <ellipse cx="130" cy="142" rx="29" ry="9" fill="#D99452" />
+            <circle cx="122" cy="141" r="3" fill="#3B1C10" />
+            <circle cx="136" cy="143" r="3" fill="#3B1C10" />
+            <path d="M115 126 Q110 116 116 108" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" class="steam-rise" />
+            <path d="M142 124 Q148 114 142 106" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" class="steam-rise" />
+          </svg>
+        </div>
+
+        <!-- Etapa 5: Elena com o saquinho de encomenda e a logo Doce Elena -->
+        <div class="elena-scene" data-step="4">
+          <img src="elena_step5.png" alt="" class="elena-custom-photo" onerror="this.style.display='none'" />
+          <svg class="elena-chibi-svg" viewBox="0 0 260 220" aria-hidden="true">
+            <circle cx="130" cy="110" r="95" fill="#F5E1E6" />
+            <circle cx="130" cy="80" r="36" fill="#4A2B1D" />
+            <path d="M114 45 C100 34, 94 55, 118 53 Z" fill="#D92638" />
+            <path d="M146 45 C160 34, 166 55, 142 53 Z" fill="#D92638" />
+            <circle cx="130" cy="50" r="6" fill="#B01727" />
+            <circle cx="130" cy="88" r="28" fill="#FAD2BE" />
+            <circle cx="120" cy="85" r="3.5" fill="#3B1C10" />
+            <circle cx="140" cy="85" r="3.5" fill="#3B1C10" />
+            <path d="M120 96 Q130 108 140 96" stroke="#7A182D" stroke-width="3" fill="none" stroke-linecap="round" />
+            <!-- Saquinho Kraft de Encomenda com Selo Doce Elena -->
+            <rect x="94" y="116" width="72" height="76" rx="10" fill="#E6C39C" stroke="#B68A5A" stroke-width="2.5" />
+            <path d="M114 116 C114 102, 146 102, 146 116" stroke="#7A182D" stroke-width="4" fill="none" />
+            <circle cx="130" cy="154" r="22" fill="#F5E1E6" stroke="#7A182D" stroke-width="2.5" />
+            <text x="130" y="152" text-anchor="middle" font-family="serif" font-weight="bold" font-size="7.5" fill="#7A182D">DOCE</text>
+            <text x="130" y="161" text-anchor="middle" font-family="serif" font-weight="bold" font-size="7.5" fill="#7A182D">ELENA</text>
+          </svg>
+        </div>
+      </div>
+
+      <p class="preloader-caption" id="preloader-caption">Elena está separando os ingredientes frescos...</p>
+
+      <div class="preloader-bar-wrap">
+        <div class="preloader-bar-fill" id="preloader-bar-fill"></div>
+      </div>
+      <span class="preloader-percent" id="preloader-percent">0%</span>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       NAVBAR FIXA
+       ====================================================================== -->
   <header class="navbar" id="navbar">
     <div class="nav-container">
       <a href="#hero" class="nav-brand" aria-label="Doce Elena Início">
         <div class="brand-logo-wrap">
-          <img src="logo.png" alt="Logo Doce Elena Confeitaria" id="nav-logo-img" />
+          <img src="logo.png" alt="Logo Doce Elena Confeitaria" />
         </div>
         <div class="brand-text">
           <span class="brand-title">DOCE ELENA</span>
@@ -30,7 +182,6 @@
 
       <nav class="nav-links" id="nav-links">
         <a href="#sabores">Sabores</a>
-        <a href="#fornada">Fornada da Semana</a>
         <a href="#match">Deu Match?</a>
         <a href="#caixa">Monte sua Caixa</a>
         <a href="#contato">Encomendas</a>
@@ -38,12 +189,12 @@
 
       <div class="nav-actions">
         <a href="#caixa" class="btn-pill btn-outline-nav" id="nav-box-btn">
-          <span>Caixa</span>
+          <span>Minha Caixa</span>
           <span class="badge-count" id="nav-box-count">0</span>
         </a>
-        <a href="https://wa.me/5524993176270?text=Oi%20Elena!%20Vim%20pelo%20site%20e%20quero%20encomendar%20cookies!" target="_blank" rel="noopener" class="btn-pill btn-primary-nav">
-          Pedir no WhatsApp
-        </a>
+        <button type="button" class="btn-pill btn-primary-nav" id="nav-open-checkout">
+          Fazer Pedido
+        </button>
         <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir Menu">
           <span></span>
           <span></span>
@@ -53,19 +204,20 @@
     </div>
   </header>
 
-  <!-- SEÇÃO 1: HERO STICKY — COOKIE SE ABRINDO NO SCROLL (Hero1 -> Hero2 -> hero3) -->
+  <!-- ======================================================================
+       SEÇÃO 1: HERO STICKY — COOKIE GIGANTE SE ABRINDO + MORDIDAS AO CLICAR
+       ====================================================================== -->
   <section class="hero-section" id="hero">
     <div class="hero-sticky">
-      <!-- Halo quente atrás do cookie -->
       <div class="hero-ambient-glow" id="hero-glow" aria-hidden="true"></div>
 
-      <!-- Ingredientes Reais Flutuantes (Parallax) -->
+      <!-- Ingredientes Reais Subindo Suavemente com o Scroll -->
       <div class="floating-elements" aria-hidden="true">
-        <img src="chocolate1.png" alt="" class="float-img float-1" data-speed="0.06" data-rot="-14" />
-        <img src="branco1.png" alt="" class="float-img float-2" data-speed="-0.08" data-rot="16" />
-        <img src="chocolate2.png" alt="" class="float-img float-3" data-speed="0.05" data-rot="12" />
-        <img src="amendoim1.png" alt="" class="float-img float-4" data-speed="-0.06" data-rot="-18" />
-        <img src="chocolate3.png" alt="" class="float-img float-5" data-speed="0.07" data-rot="20" />
+        <img src="chocolate1.png" alt="" class="float-img float-1" data-rise="180" data-sway="28" data-rot="-16" />
+        <img src="branco1.png" alt="" class="float-img float-2" data-rise="220" data-sway="-34" data-rot="18" />
+        <img src="chocolate2.png" alt="" class="float-img float-3" data-rise="250" data-sway="32" data-rot="14" />
+        <img src="amendoim1.png" alt="" class="float-img float-4" data-rise="200" data-sway="-26" data-rot="-20" />
+        <img src="chocolate3.png" alt="" class="float-img float-5" data-rise="270" data-sway="24" data-rot="22" />
       </div>
 
       <!-- Tipografia Gigante que se Separa no Scroll -->
@@ -80,27 +232,29 @@
         <h2 class="display-giant hero-line-bottom" id="hero-line-bottom">MORDIDA.</h2>
       </div>
 
-      <!-- Palco Central das 3 Etapas do Cookie -->
+      <!-- Palco Central do Cookie Gigante Interativo -->
       <div class="hero-cookie-stage" id="hero-cookie-stage">
         <div class="cookie-badge-float badge-left" id="badge-left">
           <span>RECÉM-SAÍDO<br>DO FORNO</span>
         </div>
 
-        <div class="hero-sequence-stack" id="hero-sequence-stack">
+        <button type="button" class="hero-sequence-stack" id="hero-cookie-btn" aria-label="Clique para dar uma mordidinha no cookie">
           <img src="Hero1.png" alt="Cookie artesanal fechado" class="hero-seq-frame frame-1" id="hero-frame-1" />
-          <img src="Hero2.png" alt="Cookie começando a abrir com chocolate esticando" class="hero-seq-frame frame-2" id="hero-frame-2" />
-          <img src="hero3.png" alt="Cookie aberto com chocolate e recheio derretendo" class="hero-seq-frame frame-3" id="hero-frame-3" />
-        </div>
+          <img src="Hero2.png" alt="Cookie abrindo com chocolate esticando" class="hero-seq-frame frame-2" id="hero-frame-2" />
+          <img src="hero3.png" alt="Cookie aberto com chocolate derretendo" class="hero-seq-frame frame-3" id="hero-frame-3" />
+          <!-- Camada onde os grãos/migalhas rolam ao clicar -->
+          <div class="crumb-burst-layer" id="crumb-burst-layer" aria-hidden="true"></div>
+        </button>
 
         <div class="cookie-badge-float badge-right" id="badge-right">
-          <span>100%<br>ARTESANAL</span>
+          <span>CLIQUE PARA<br>MORDER 🍪</span>
         </div>
       </div>
 
-      <!-- Barra de Progresso do Scroll no Hero -->
+      <!-- Indicador Inferior -->
       <div class="hero-bottom-bar" id="hero-bottom-bar">
         <a href="#sabores" class="scroll-pill">
-          <span id="hero-scroll-hint">Role devagar para abrir o cookie</span>
+          <span id="hero-scroll-hint">Role para abrir • Clique no cookie para morder</span>
           <div class="mini-progress-track">
             <div class="mini-progress-fill" id="hero-progress-fill"></div>
           </div>
@@ -110,7 +264,9 @@
     </div>
   </section>
 
-  <!-- SEÇÃO 2: TRANSIÇÃO ESCURA + LETREIRO MARQUEE -->
+  <!-- ======================================================================
+       SEÇÃO 2: TRANSIÇÃO ESCURA + LETREIRO MARQUEE
+       ====================================================================== -->
   <section class="banner-transition">
     <div class="banner-dark-content reveal-on-scroll">
       <span class="eyebrow-light">DOCE ELENA • CONFEITARIA ARTESANAL</span>
@@ -120,7 +276,6 @@
       </h2>
     </div>
 
-    <!-- Faixa Animada Infinita -->
     <div class="marquee-strip">
       <div class="marquee-track">
         <span>DIFÍCIL É ESCOLHER SÓ UM</span>
@@ -143,201 +298,116 @@
     </div>
   </section>
 
-  <!-- INTRO EDITORIAL -->
-  <section class="editorial-intro">
-    <div class="editorial-box reveal-on-scroll">
-      <span class="eyebrow-berry">CARDÁPIO OFICIAL • RECEITA DE MÃE</span>
-      <h2 class="display-large text-berry">
-        OS 4 QUERIDINHOS
-        <img src="lenitatop.png" alt="" class="inline-cookie-photo" aria-hidden="true" />
-        DA CASA
-      </h2>
-      <p class="editorial-sub">Crocantes por fora, ultra macios e recheados por dentro.</p>
-    </div>
-  </section>
+  <!-- ======================================================================
+       SEÇÃO 3: VITRINE FULLSCREEN EXATAMENTE COMO O VÍDEO
+       - 1 sabor por vez ocupando 100% da tela com sua própria cor
+       - Transição circular expansiva + ondas derretendo no topo
+       - Sem preços ou botões de carrinho: foco total no cookie e ingredientes flutuando
+       ====================================================================== -->
+  <section class="video-showcase-wrapper" id="sabores">
+    <div class="video-showcase-sticky" id="video-showcase-sticky">
 
-  <!-- SEÇÃO 3: SHOWCASE FULLSCREEN DOS 4 SABORES COM FUNDOS COMBINANDO & ONDAS -->
-  <section class="flavors-showcase" id="sabores">
+      <!-- SLIDE 1: CLÁSSICO DA VOVÓ LENITA (Fundo Creme Claro) -->
+      <article class="video-flavor-layer layer-lenita is-base" data-index="0">
+        <div class="video-bg-title" data-dir="-1">LENITA</div>
 
-    <!-- SABOR 1: CLÁSSICO DA VOVÓ LENITA -->
-    <article class="flavor-slide theme-lenita" data-flavor="lenita">
-      <div class="flavor-bg-word" data-parallax-x="-90">LENITA</div>
-      <div class="flavor-stage">
-        <img src="chocolate1.png" alt="" class="flavor-garnish g-tl" data-float-speed="35" />
-        <img src="chocolate2.png" alt="" class="flavor-garnish g-tr" data-float-speed="-28" />
-        <img src="chocolate3.png" alt="" class="flavor-garnish g-br" data-float-speed="40" />
-
-        <div class="cookie-tower-wrap">
-          <img src="Lenita.png" alt="Clássico da vovó Lenita empilhado" class="cookie-tower-img" />
+        <!-- Ingredientes flutuando lentamente para cima/baixo e balançando para os lados -->
+        <div class="video-ingredients-field" aria-hidden="true">
+          <img src="chocolate1.png" alt="" class="v-ing ing-1" data-phase="0.2" data-amp-x="22" data-amp-y="26" />
+          <img src="chocolate2.png" alt="" class="v-ing ing-2" data-phase="1.6" data-amp-x="-26" data-amp-y="22" />
+          <img src="chocolate3.png" alt="" class="v-ing ing-3" data-phase="3.1" data-amp-x="20" data-amp-y="-28" />
+          <img src="chocolate1.png" alt="" class="v-ing ing-4" data-phase="4.4" data-amp-x="-18" data-amp-y="-22" />
         </div>
 
-        <div class="flavor-caption">
-          <div class="caption-top-row">
-            <span class="flavor-tag">Nº 01 • CLÁSSICO</span>
-            <span class="flavor-price-pill">R$ 9,90</span>
-          </div>
-          <h3>Clássico da vovó Lenita</h3>
-          <p>Receita tradicional com textura macia, gotas de chocolate selecionadas e aquele sabor que lembra casa de vó.</p>
-          <button type="button" class="btn-quick-box" data-add-flavor="lenita">+ Adicionar à minha caixa</button>
+        <div class="video-cookie-center">
+          <img src="Lenita.png" alt="Clássico da vovó Lenita" class="video-tower-img" />
         </div>
-      </div>
+        <span class="video-flavor-label">CLÁSSICO DA VOVÓ LENITA</span>
+      </article>
 
-      <!-- Onda Derretendo para Elena Velvet -->
-      <div class="drip-wave" aria-hidden="true">
-        <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
-          <path d="M0,0 L1440,0 L1440,35 C1360,35 1340,115 1270,115 C1200,115 1190,45 1110,45 C1030,45 1010,130 930,130 C850,130 830,40 750,40 C670,40 650,110 570,110 C490,110 470,35 390,35 C310,35 290,125 210,125 C130,125 110,50 40,50 L0,50 Z" fill="#FAF1E4" />
-        </svg>
-      </div>
-    </article>
-
-    <!-- SABOR 2: ELENA VELVET -->
-    <article class="flavor-slide theme-velvet" data-flavor="velvet">
-      <div class="flavor-bg-word" data-parallax-x="90">VELVET</div>
-      <div class="flavor-stage">
-        <img src="branco1.png" alt="" class="flavor-garnish g-tl" data-float-speed="-36" />
-        <img src="branco2.png" alt="" class="flavor-garnish g-br" data-float-speed="42" />
-
-        <div class="cookie-tower-wrap">
-          <img src="ElenaV.png" alt="Elena Velvet empilhado" class="cookie-tower-img" />
+      <!-- SLIDE 2: ELENA VELVET (Fundo Rubi Red Velvet + Ondas Brancas no Topo) -->
+      <article class="video-flavor-layer layer-velvet" data-index="1">
+        <!-- Onda derretendo no topo exatamente como no vídeo -->
+        <div class="video-top-drip" aria-hidden="true">
+          <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+            <path d="M0,0 L1440,0 L1440,42 C1370,42 1355,132 1285,132 C1215,132 1200,50 1130,50 C1060,50 1045,148 975,148 C905,148 890,45 820,45 C750,45 735,125 665,125 C595,125 580,38 510,38 C440,38 425,140 355,140 C285,140 270,52 200,52 C130,52 115,118 45,118 L0,90 Z" fill="#FAF1E4" />
+          </svg>
         </div>
 
-        <div class="flavor-caption caption-velvet">
-          <div class="caption-top-row">
-            <span class="flavor-tag">Nº 02 • APAIXONANTE</span>
-            <span class="flavor-price-pill">R$ 13,90</span>
-          </div>
-          <h3>Elena Velvet</h3>
-          <p>Cookie red velvet com pedaços de chocolate branco e um recheio super cremoso de cream cheese. Amor à primeira mordida!</p>
-          <button type="button" class="btn-quick-box" data-add-flavor="velvet">+ Adicionar à minha caixa</button>
-        </div>
-      </div>
+        <div class="video-bg-title" data-dir="1">VELVET</div>
 
-      <!-- Onda Derretendo para Chocolatudo do Bê -->
-      <div class="drip-wave" aria-hidden="true">
-        <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
-          <path d="M0,0 L1440,0 L1440,45 C1370,45 1350,130 1280,130 C1210,130 1190,40 1120,40 C1050,40 1030,115 950,115 C870,115 850,50 770,50 C690,50 670,135 590,135 C510,135 490,45 410,45 C330,45 310,110 230,110 C150,110 120,40 50,40 L0,40 Z" fill="#631225" />
-        </svg>
-      </div>
-    </article>
-
-    <!-- SABOR 3: CHOCOLATUDO DO BÊ -->
-    <article class="flavor-slide theme-chocolatudo" data-flavor="chocolatudo">
-      <div class="flavor-bg-word" data-parallax-x="-95">CHOCOLATUDO</div>
-      <div class="flavor-stage">
-        <img src="chocolate1.png" alt="" class="flavor-garnish g-tl" data-float-speed="38" />
-        <img src="branco1.png" alt="" class="flavor-garnish g-tr" data-float-speed="-30" />
-        <img src="chocolate2.png" alt="" class="flavor-garnish g-br" data-float-speed="44" />
-
-        <div class="cookie-tower-wrap">
-          <img src="be.png" alt="Chocolatudo do Bê empilhado" class="cookie-tower-img" />
+        <div class="video-ingredients-field" aria-hidden="true">
+          <img src="branco1.png" alt="" class="v-ing ing-1" data-phase="0.8" data-amp-x="24" data-amp-y="28" />
+          <img src="branco2.png" alt="" class="v-ing ing-2" data-phase="2.2" data-amp-x="-28" data-amp-y="24" />
+          <img src="branco1.png" alt="" class="v-ing ing-3" data-phase="3.9" data-amp-x="22" data-amp-y="-25" />
+          <img src="branco2.png" alt="" class="v-ing ing-4" data-phase="5.1" data-amp-x="-20" data-amp-y="-22" />
         </div>
 
-        <div class="flavor-caption caption-cocoa">
-          <div class="caption-top-row">
-            <span class="flavor-tag">Nº 03 • MAIS INTENSO</span>
-            <span class="flavor-price-pill">R$ 17,90</span>
-          </div>
-          <h3>Chocolatudo do Bê</h3>
-          <p>Para os chocólatras de plantão: massa com chocolate ao leite, pedaços de chocolate branco e um recheio cremoso irresistível.</p>
-          <button type="button" class="btn-quick-box" data-add-flavor="chocolatudo">+ Adicionar à minha caixa</button>
+        <div class="video-cookie-center">
+          <img src="ElenaV.png" alt="Elena Velvet" class="video-tower-img" />
         </div>
-      </div>
+        <span class="video-flavor-label">ELENA VELVET</span>
+      </article>
 
-      <!-- Onda Derretendo para Favorito do Papai -->
-      <div class="drip-wave" aria-hidden="true">
-        <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
-          <path d="M0,0 L1440,0 L1440,38 C1350,38 1330,122 1250,122 C1170,122 1150,45 1070,45 C990,45 970,128 890,128 C810,128 790,42 710,42 C630,42 610,115 530,115 C450,115 430,36 350,36 C270,36 250,120 170,120 C90,120 70,45 0,45 Z" fill="#26100A" />
-        </svg>
-      </div>
-    </article>
-
-    <!-- SABOR 4: FAVORITO DO PAPAI -->
-    <article class="flavor-slide theme-papai" data-flavor="papai">
-      <div class="flavor-bg-word" data-parallax-x="85">PAPAI</div>
-      <div class="flavor-stage">
-        <img src="amendoim1.png" alt="" class="flavor-garnish g-tl" data-float-speed="-34" />
-        <img src="amendoim2.png" alt="" class="flavor-garnish g-tr" data-float-speed="30" />
-        <img src="amendoim3.png" alt="" class="flavor-garnish g-br" data-float-speed="-40" />
-
-        <div class="cookie-tower-wrap">
-          <img src="papai.png" alt="Favorito do Papai empilhado" class="cookie-tower-img" />
+      <!-- SLIDE 3: CHOCOLATUDO DO BÊ (Fundo Trufa Cacau Intenso + Ondas Rubi no Topo) -->
+      <article class="video-flavor-layer layer-chocolatudo" data-index="2">
+        <div class="video-top-drip" aria-hidden="true">
+          <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+            <path d="M0,0 L1440,0 L1440,48 C1365,48 1350,138 1275,138 C1200,138 1185,46 1110,46 C1035,46 1020,130 945,130 C870,130 855,54 780,54 C705,54 690,145 615,145 C540,145 525,44 450,44 C375,44 360,124 285,124 C210,124 195,48 120,48 C65,48 40,95 0,95 Z" fill="#681226" />
+          </svg>
         </div>
 
-        <div class="flavor-caption">
-          <div class="caption-top-row">
-            <span class="flavor-tag">Nº 04 • CROCANTE &amp; CREMOSO</span>
-            <span class="flavor-price-pill">R$ 16,90</span>
-          </div>
-          <h3>Favorito do Papai</h3>
-          <p>Cookie de chocolate bem chocolatudo com bastante amendoim, crocante por fora e macio por dentro.</p>
-          <button type="button" class="btn-quick-box" data-add-flavor="papai">+ Adicionar à minha caixa</button>
-        </div>
-      </div>
+        <div class="video-bg-title" data-dir="-1">CHOCOLATUDO</div>
 
-      <!-- Onda Derretendo para a Fornada da Semana -->
-      <div class="drip-wave" aria-hidden="true">
-        <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
-          <path d="M0,0 L1440,0 L1440,40 C1350,40 1330,125 1250,125 C1170,125 1150,45 1070,45 C990,45 970,130 890,130 C810,130 790,40 710,40 C630,40 610,115 530,115 C450,115 430,35 350,35 C270,35 250,120 170,120 C90,120 70,45 0,45 Z" fill="#D98726" />
-        </svg>
-      </div>
-    </article>
-
-  </section>
-
-  <!-- SEÇÃO 4: OS COOKIES DA SEMANA + CRONÔMETRO -->
-  <section class="weekly-drop-section" id="fornada">
-    <div class="drop-layout">
-      <!-- Coluna Esquerda -->
-      <div class="drop-sidebar reveal-on-scroll">
-        <span class="eyebrow-gold">FORNADA DA SEMANA • RJ</span>
-        <h2 class="display-medium text-cream">
-          OS COOKIES<br />DA SEMANA
-        </h2>
-        <p class="drop-desc">
-          Toda semana preparamos uma fornada fresca e limitada. Garanta os seus antes que esgotem!
-        </p>
-
-        <div class="countdown-box" aria-label="Tempo restante da fornada">
-          <span class="countdown-label">PRÓXIMA FORNADA EM:</span>
-          <div class="countdown-grid">
-            <div class="time-unit">
-              <strong id="cd-days">03</strong>
-              <span>DIAS</span>
-            </div>
-            <span class="time-sep">:</span>
-            <div class="time-unit">
-              <strong id="cd-hours">14</strong>
-              <span>HRS</span>
-            </div>
-            <span class="time-sep">:</span>
-            <div class="time-unit">
-              <strong id="cd-mins">42</strong>
-              <span>MIN</span>
-            </div>
-            <span class="time-sep">:</span>
-            <div class="time-unit">
-              <strong id="cd-secs">19</strong>
-              <span>SEG</span>
-            </div>
-          </div>
+        <div class="video-ingredients-field" aria-hidden="true">
+          <img src="chocolate1.png" alt="" class="v-ing ing-1" data-phase="0.4" data-amp-x="25" data-amp-y="24" />
+          <img src="branco1.png" alt="" class="v-ing ing-2" data-phase="1.9" data-amp-x="-24" data-amp-y="28" />
+          <img src="chocolate2.png" alt="" class="v-ing ing-3" data-phase="3.4" data-amp-x="26" data-amp-y="-24" />
+          <img src="chocolate3.png" alt="" class="v-ing ing-4" data-phase="4.8" data-amp-x="-22" data-amp-y="-26" />
         </div>
 
-        <div class="drop-controls">
-          <button class="circle-arrow-btn" id="drop-prev" aria-label="Anterior">←</button>
-          <button class="circle-arrow-btn" id="drop-next" aria-label="Próximo">→</button>
+        <div class="video-cookie-center">
+          <img src="be.png" alt="Chocolatudo do Bê" class="video-tower-img" />
         </div>
-      </div>
+        <span class="video-flavor-label">CHOCOLATUDO DO BÊ</span>
+      </article>
 
-      <!-- Coluna Direita: Cards Horizontais com Fotos Reais -->
-      <div class="drop-carousel-wrap">
-        <div class="drop-cards-track" id="drop-cards-track">
-          <!-- Preenchido via JavaScript -->
+      <!-- SLIDE 4: FAVORITO DO PAPAI (Fundo Dourado Amendoim + Ondas Cacau no Topo) -->
+      <article class="video-flavor-layer layer-papai" data-index="3">
+        <div class="video-top-drip" aria-hidden="true">
+          <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+            <path d="M0,0 L1440,0 L1440,44 C1360,44 1345,134 1270,134 C1195,134 1180,48 1105,48 C1030,48 1015,142 940,142 C865,142 850,42 775,42 C700,42 685,126 610,126 C535,126 520,40 445,40 C370,40 355,136 280,136 C205,136 190,52 115,52 C55,52 30,102 0,102 Z" fill="#26100A" />
+          </svg>
         </div>
+
+        <div class="video-bg-title" data-dir="1">PAPAI</div>
+
+        <div class="video-ingredients-field" aria-hidden="true">
+          <img src="amendoim1.png" alt="" class="v-ing ing-1" data-phase="0.6" data-amp-x="24" data-amp-y="25" />
+          <img src="amendoim2.png" alt="" class="v-ing ing-2" data-phase="2.1" data-amp-x="-26" data-amp-y="26" />
+          <img src="amendoim3.png" alt="" class="v-ing ing-3" data-phase="3.7" data-amp-x="22" data-amp-y="-25" />
+          <img src="chocolate1.png" alt="" class="v-ing ing-4" data-phase="5.0" data-amp-x="-20" data-amp-y="-24" />
+        </div>
+
+        <div class="video-cookie-center">
+          <img src="papai.png" alt="Favorito do Papai" class="video-tower-img" />
+        </div>
+        <span class="video-flavor-label">FAVORITO DO PAPAI</span>
+      </article>
+
+      <!-- Indicador discreto de qual sabor está na tela (4 pontos) -->
+      <div class="video-dots-indicator" id="video-dots-indicator" aria-hidden="true">
+        <span class="v-dot active"></span>
+        <span class="v-dot"></span>
+        <span class="v-dot"></span>
+        <span class="v-dot"></span>
       </div>
     </div>
   </section>
 
-  <!-- SEÇÃO 5: JOGO INTERATIVO "DEU MATCH?" -->
+  <!-- ======================================================================
+       SEÇÃO 4: JOGO INTERATIVO "DEU MATCH?"
+       ====================================================================== -->
   <section class="match-section" id="match">
     <div class="match-container">
       <div class="match-info reveal-on-scroll">
@@ -358,12 +428,8 @@
         </div>
       </div>
 
-      <!-- Área dos Cards Arrastáveis -->
       <div class="match-stage">
-        <div class="swipe-deck" id="swipe-deck">
-          <!-- Cards gerados via JS -->
-        </div>
-
+        <div class="swipe-deck" id="swipe-deck"></div>
         <div class="swipe-buttons" id="swipe-buttons">
           <button class="swipe-btn btn-nope" id="btn-swipe-left" aria-label="Passar cookie">✕</button>
           <button class="swipe-btn btn-like" id="btn-swipe-right" aria-label="Curtir cookie">♥</button>
@@ -372,16 +438,17 @@
     </div>
   </section>
 
-  <!-- SEÇÃO 6: MONTE SUA CAIXA INTERATIVA (COM VISTA DE CIMA REAL) -->
+  <!-- ======================================================================
+       SEÇÃO 5: MONTE SUA CAIXA + CHECKOUT MERCADO LIVRE/SHOPEE + PIX QR CODE
+       ====================================================================== -->
   <section class="box-builder-section" id="caixa">
     <div class="box-container">
       <div class="box-header">
         <div>
-          <span class="eyebrow-berry">PERSONALIZE SEU PEDIDO</span>
+          <span class="eyebrow-berry">MONTE SEU PEDIDO</span>
           <h2 class="display-large text-berry">MONTE SUA CAIXA</h2>
         </div>
 
-        <!-- Seletor de Tamanho da Caixa -->
         <div class="box-size-tabs" role="tablist">
           <button class="size-tab" data-size="2">
             <strong>2</strong>
@@ -400,11 +467,9 @@
       </div>
 
       <div class="box-workspace">
-        <!-- Visual da Caixa com Vista de Cima -->
+        <!-- Caixa com Vista de Cima -->
         <div class="box-visual-panel">
-          <div class="cookie-box-frame" id="cookie-box-frame" data-cols="2">
-            <!-- Slots preenchidos dinamicamente com lenitatop, elenatop, betop, papaitop -->
-          </div>
+          <div class="cookie-box-frame" id="cookie-box-frame" data-cols="2"></div>
           <p class="box-hint">Clique em um cookie dentro da caixa para remover</p>
 
           <div class="box-status-bar" id="box-status-bar">
@@ -412,51 +477,28 @@
               <strong id="box-status-label">FALTAM 4 COOKIES</strong>
               <span id="box-status-sub">Escolha seus sabores ao lado</span>
             </div>
-            <button class="btn-pill btn-checkout" id="btn-finish-box" disabled>
-              PEDIR NO WHATSAPP →
+            <button type="button" class="btn-pill btn-checkout" id="btn-open-checkout" disabled>
+              CONTINUAR COMPRA →
             </button>
           </div>
         </div>
 
-        <!-- Lista de Sabores para Adicionar -->
+        <!-- Seleção de Sabores -->
         <div class="box-flavors-panel">
           <div class="flavors-list-header">
             <h3>ESCOLHA SEUS SABORES</h3>
             <button class="clear-box-btn" id="clear-box-btn" type="button">Limpar caixa</button>
           </div>
-          <div class="box-flavors-list" id="box-flavors-list">
-            <!-- Lista gerada via JS -->
-          </div>
+          <div class="box-flavors-list" id="box-flavors-list"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SEÇÃO 7: CARROSSEL 3D EM LEQUE ("FEITO COM AFETO") -->
-  <section class="viral-section" id="depoimentos">
-    <div class="viral-header reveal-on-scroll">
-      <span class="eyebrow-gold">@DOCEELENA_ • COMUNIDADE</span>
-      <h2 class="display-large text-cream">
-        FEITO COM <span class="text-pink">AFETO</span>
-      </h2>
-      <p>Cada cookie que sai do forno é uma conquista compartilhada com vocês.</p>
-    </div>
-
-    <div class="fan-carousel-wrapper">
-      <div class="fan-stage" id="fan-stage">
-        <!-- Cards em arco 3D gerados via JS -->
-      </div>
-
-      <div class="fan-nav">
-        <button class="circle-arrow-btn" id="fan-prev" aria-label="Card anterior">←</button>
-        <div class="fan-dots" id="fan-dots"></div>
-        <button class="circle-arrow-btn" id="fan-next" aria-label="Próximo card">→</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- SEÇÃO 8: MANIFESTO + CONTATO + RODAPÉ MONUMENTAL -->
-  <section class="statement-section">
+  <!-- ======================================================================
+       SEÇÃO 6: MANIFESTO & RODAPÉ MONUMENTAL
+       ====================================================================== -->
+  <section class="statement-section" id="contato">
     <div class="statement-cookies-bg" aria-hidden="true">
       <img src="lenitatop.png" alt="" class="edge-cookie ec-1" />
       <img src="elenatop.png" alt="" class="edge-cookie ec-2" />
@@ -473,48 +515,11 @@
     </div>
   </section>
 
-  <section class="info-cards-section" id="contato">
-    <div class="info-grid">
-      <div class="info-card card-light reveal-on-scroll">
-        <div>
-          <span class="eyebrow-berry">DELIVERY &amp; RETIRADA</span>
-          <h3>PEÇA SUA FORNADA</h3>
-          <p class="info-location">📍 Taquara / Jacarepaguá — Rio de Janeiro, RJ</p>
-          <p class="info-phone">☎️ (24) 99317-6270 • Instagram: @doceelena_</p>
-        </div>
-        <div class="info-actions">
-          <a href="https://wa.me/5524993176270?text=Oi%20Elena!%20Gostaria%20de%20fazer%20um%20pedido%20de%20cookies!" target="_blank" rel="noopener" class="btn-pill btn-berry">
-            CHAMAR NO WHATSAPP
-          </a>
-          <a href="https://instagram.com/doceelena_" target="_blank" rel="noopener" class="btn-pill btn-outline-berry">
-            VER INSTAGRAM
-          </a>
-        </div>
-      </div>
-
-      <div class="info-card card-pink reveal-on-scroll">
-        <div>
-          <span class="eyebrow-berry">FESTAS &amp; PRESENTES</span>
-          <h3>SEU EVENTO MERECE DOCE ELENA</h3>
-          <p>
-            Lembrancinhas personalizadas, caixas presenteáveis, aniversários e encomendas especiais feitas sob medida com todo carinho.
-          </p>
-        </div>
-        <div class="info-actions">
-          <a href="https://wa.me/5524993176270?text=Oi%20Elena!%20Quero%20fazer%20um%20or%C3%A7amento%20para%20evento%20/%20presente!" target="_blank" rel="noopener" class="btn-pill btn-dark">
-            QUERO NO MEU EVENTO
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <footer class="giant-footer">
     <div class="footer-top">
       <p class="footer-sign">ASS: SUA CONFEITARIA ARTESANAL FAVORITA.</p>
       <div class="footer-links">
         <a href="#sabores">Sabores</a>
-        <a href="#fornada">Fornada</a>
         <a href="#match">Deu Match?</a>
         <a href="#caixa">Monte sua Caixa</a>
         <a href="https://instagram.com/doceelena_" target="_blank" rel="noopener">@doceelena_</a>
@@ -531,7 +536,156 @@
     </div>
   </footer>
 
-  <!-- TOAST DE FEEDBACK AO ADICIONAR -->
+  <!-- ======================================================================
+       MODAL DE CHECKOUT ESTILO MERCADO LIVRE / SHOPEE + PIX QR CODE
+       ====================================================================== -->
+  <div class="checkout-modal-backdrop" id="checkout-modal" aria-hidden="true">
+    <div class="checkout-modal-box" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <div class="checkout-topbar">
+        <div class="checkout-brand-mini">
+          <img src="logo.png" alt="Doce Elena" />
+          <div>
+            <strong id="checkout-title">Finalizar Pedido • Doce Elena</strong>
+            <span>Compra 100% Segura • Pagamento Instantâneo via PIX</span>
+          </div>
+        </div>
+        <button type="button" class="close-modal-btn" id="close-checkout-btn" aria-label="Fechar">✕</button>
+      </div>
+
+      <!-- Barra de Etapas (1. Dados & Endereço -> 2. Pagamento PIX) -->
+      <div class="checkout-steps-bar">
+        <div class="c-step active" id="step-ind-1">
+          <span>1</span> Dados &amp; Entrega
+        </div>
+        <div class="c-step-line"></div>
+        <div class="c-step" id="step-ind-2">
+          <span>2</span> Pagamento PIX
+        </div>
+      </div>
+
+      <div class="checkout-body">
+        <!-- ETAPA 1: FORMULÁRIO COMPLETO (NOME, CPF, E-MAIL, WHATSAPP, ENDEREÇO) -->
+        <form id="checkout-form" class="checkout-grid-layout">
+          <div class="checkout-form-col">
+            <h4 class="form-section-title">1. Seus Dados Pessoais</h4>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="cust-name">Nome Completo *</label>
+                <input type="text" id="cust-name" required placeholder="Ex: Maria Clara Souza" />
+              </div>
+              <div class="field-group">
+                <label for="cust-cpf">CPF *</label>
+                <input type="text" id="cust-cpf" required maxlength="14" placeholder="000.000.000-00" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="cust-email">E-mail *</label>
+                <input type="email" id="cust-email" required placeholder="seuemail@exemplo.com" />
+              </div>
+              <div class="field-group">
+                <label for="cust-whatsapp">WhatsApp *</label>
+                <input type="tel" id="cust-whatsapp" required maxlength="15" placeholder="(21) 99999-9999" />
+              </div>
+            </div>
+
+            <h4 class="form-section-title" style="margin-top:1.25rem;">2. Endereço de Entrega</h4>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="cust-cep">CEP (opcional — preenche automático)</label>
+                <input type="text" id="cust-cep" maxlength="9" placeholder="00000-000" />
+              </div>
+              <div class="field-group">
+                <label for="cust-city">Cidade *</label>
+                <input type="text" id="cust-city" required placeholder="Ex: Rio de Janeiro" />
+              </div>
+            </div>
+
+            <div class="form-row-street">
+              <div class="field-group">
+                <label for="cust-street">Rua / Avenida *</label>
+                <input type="text" id="cust-street" required placeholder="Ex: Estrada do Tindiba" />
+              </div>
+              <div class="field-group">
+                <label for="cust-number">Número *</label>
+                <input type="text" id="cust-number" required placeholder="Ex: 120" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="cust-complement">Apartamento / Bloco / Complemento</label>
+              <input type="text" id="cust-complement" placeholder="Ex: Bloco 2, Apto 304 - Portão azul" />
+            </div>
+
+            <button type="submit" class="btn-pill btn-berry btn-full-submit">
+              GERAR QR CODE PIX AGORA →
+            </button>
+          </div>
+
+          <!-- Resumo estilo Mercado Livre / Shopee -->
+          <aside class="checkout-summary-col">
+            <h4>Resumo do Pedido</h4>
+            <div class="summary-items-list" id="checkout-summary-items"></div>
+            <div class="summary-totals">
+              <div class="sum-line">
+                <span>Quantidade total</span>
+                <strong id="sum-qty">0 cookies</strong>
+              </div>
+              <div class="sum-line">
+                <span>Entrega</span>
+                <span class="free-badge">A combinar / Taquara &amp; JPA</span>
+              </div>
+              <div class="sum-total-row">
+                <span>Total a pagar</span>
+                <strong id="sum-total-price">R$ 0,00</strong>
+              </div>
+            </div>
+          </aside>
+        </form>
+
+        <!-- ETAPA 2: PAGAMENTO PIX COM CHAVE ALEATÓRIA 602f1934-d35a-4e4a-97e1-3cf535231e02 -->
+        <div id="checkout-pix-view" class="pix-payment-view" hidden>
+          <div class="pix-header-badge">
+            <span>PEDIDO #<strong id="order-code-display">DE-0000</strong> GERADO!</span>
+          </div>
+
+          <h3>Escaneie o QR Code para pagar via PIX</h3>
+          <p class="pix-instruction">
+            Abra o app do seu banco, escolha <strong>Pagar com PIX → Ler QR Code</strong> ou copie o código abaixo. O valor exato já vai preenchido!
+          </p>
+
+          <div class="pix-qr-card">
+            <img id="pix-qr-image" src="" alt="QR Code PIX Doce Elena" />
+            <div class="pix-amount-tag">
+              Valor exato: <strong id="pix-exact-amount">R$ 0,00</strong>
+            </div>
+            <div class="pix-key-info">
+              <span>Chave PIX Destino (Aleatória):</span>
+              <code>602f1934-d35a-4e4a-97e1-3cf535231e02</code>
+            </div>
+          </div>
+
+          <div class="pix-copy-box">
+            <label for="pix-copy-paste-input">PIX Copia e Cola (código completo com valor):</label>
+            <div class="copy-input-row">
+              <input type="text" id="pix-copy-paste-input" readonly />
+              <button type="button" class="btn-pill btn-berry" id="btn-copy-pix">Copiar Código</button>
+            </div>
+          </div>
+
+          <div class="pix-footer-actions">
+            <button type="button" class="btn-pill btn-outline-berry" id="btn-back-to-form">← Editar Dados</button>
+            <button type="button" class="btn-pill btn-green-wa" id="btn-confirm-pix-wa">
+              JÁ PAGUEI • ENVIAR COMPROVANTE NO WHATSAPP
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE FEEDBACK -->
   <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
 
   <!-- BOTÃO FLUTUANTE WHATSAPP -->
