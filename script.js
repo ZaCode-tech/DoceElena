@@ -88,7 +88,7 @@ $("#sabores").innerHTML=F.map(s=>`
   <div class="info"><h3>${s.n}</h3><p>${s.d}</p><div class="chips">${s.ing.map((x,i)=>`<span style="--i:${i}">${x}</span>`).join("")}</div></div>
 </section>`).join("");
 $("#dcards").innerHTML=F.map(s=>`<div class="dc" data-tilt><img src="${png(s.top)}" alt="${s.n}"><span>${s.n}<br><em>${R(s.p)}</em></span></div>`).join("");
-$("#fan").innerHTML=Array.from({length:7},(_,i)=>{const o=i-3,s=F[i%F.length];return `<div class="vc" style="--r:${o*7}deg;--y:${Math.abs(o)*14}px;--ry:${o*-6}deg"><img src="${png(s.top)}" alt=""><span>@doceelena_<br>${CFG.viralAtivo?"assista":"vídeo em breve"}</span></div>`}).join("");
+$("#fan").innerHTML=Array.from({length:7},(_,i)=>{const o=i-3,s=F[i%F.length];return `<div class="vc" style="--r:${o*7}deg;--y:${Math.abs(o)*14}px;--ry:${o*-6}deg"><img src="${png(s.top)}" alt=""><span>https://www.instagram.com/doceelena__?hvrq=MXNrdGI2cmR5aGs3OQ==<br>${CFG.viralAtivo?"assista":"vídeo em breve"}</span></div>`}).join("");
 $("#vsoon").hidden=CFG.viralAtivo;
 $("#ac").innerHTML=FAQ.map(q=>`<div><button>${q[0]}</button><p><span>${q[1]}</span></p></div>`).join("");
 $("#ac").onclick=e=>{const b=e.target.closest("button");if(b)b.parentElement.classList.toggle("open")};
