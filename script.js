@@ -1,10 +1,13 @@
 /* ==========================================================================
-   DOCE ELENA CONFEITARIA — MOTOR DE SCROLL SUAVE (LERP), FOTOS REAIS & WHATSAPP
+   DOCE ELENA CONFEITARIA — PRELOADER DA ELENA, COOKIE INTERATIVO,
+   VITRINE FULLSCREEN DO VÍDEO & CHECKOUT MERCADO LIVRE/SHOPEE COM PIX
    ========================================================================== */
 
 const WHATSAPP_NUMBER = "5524993176270";
+const PIX_RANDOM_KEY = "602f1934-d35a-4e4a-97e1-3cf535231e02";
+const MERCHANT_NAME = "DOCE ELENA CONFEITARIA";
+const MERCHANT_CITY = "RIO DE JANEIRO";
 
-// Cardápio oficial da Doce Elena com os nomes exatos dos seus arquivos
 const COOKIES_DATA = [
   {
     id: "lenita",
@@ -40,57 +43,82 @@ const COOKIES_DATA = [
   }
 ];
 
-// Depoimentos & Destaques para o Carrossel 3D em Leque
-const VIRAL_CARDS = [
-  {
-    badge: "REELS • @DOCEELENA_",
-    quote: "“Às vezes é difícil, mas cada cookie que sai do forno é uma vitória nossa.”",
-    author: "Elena • Mãe & Confeiteira",
-    bg: "linear-gradient(155deg, #7A182D 0%, #3E0B16 100%)"
-  },
-  {
-    badge: "CLIENTE APAIXONADA",
-    quote: "“O Elena Velvet chegou quentinho aqui na Taquara! Derrete na boca, surreal!”",
-    author: "@isa_girassol • Jacarepaguá",
-    bg: "linear-gradient(155deg, #A3223D 0%, #581020 100%)"
-  },
-  {
-    badge: "CHOCÓLATRA ASSUMIDO",
-    quote: "“O Chocolatudo do Bê é absurdo de recheado! Melhor cookie que já comi no Rio.”",
-    author: "@lu.sbx • Cliente VIP",
-    bg: "linear-gradient(155deg, #5C2E1A 0%, #2B1209 100%)"
-  },
-  {
-    badge: "CAIXA PRESENTE",
-    quote: "“Pedi a caixa com 4 sabores para experimentar todos e já quero pedir de novo!”",
-    author: "Mariana R. • Freguesia",
-    bg: "linear-gradient(155deg, #8B263E 0%, #440E1C 100%)"
-  },
-  {
-    badge: "CLÁSSICO DA VOVÓ",
-    quote: "“O Clássico da vovó Lenita junto com um café passado na hora é perfeição pura.”",
-    author: "Camila S. • Taquara",
-    bg: "linear-gradient(155deg, #6E3B23 0%, #381B0E 100%)"
-  }
-];
-
 /* ==========================================================================
    UTILITÁRIO: TOAST DE FEEDBACK
    ========================================================================== */
-let toastTimeout = null;
-function showToast(message) {
-  const toast = document.getElementById("toast-banner");
-  if (!toast) return;
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2400);
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast-banner");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
 }
 
 /* ==========================================================================
-   1. NAVBAR, MENU MOBILE & REVEAL SUAVE NO SCROLL
+   1. TELA DE CARREGAMENTO PRÉ-SITE — HISTÓRIA ANIMADA DA ELENA
+   ========================================================================== */
+function initElenaPreloader() {
+  const preloader = document.getElementById("preloader");
+  const scenes = Array.from(document.querySelectorAll(".elena-scene"));
+  const captionEl = document.getElementById("preloader-caption");
+  const barFill = document.getElementById("preloader-bar-fill");
+  const percentEl = document.getElementById("preloader-percent");
+
+  const captions = [
+    "Elena está preparando os ingredientes frescos...",
+    "Elena está misturando a massa com muito carinho...",
+    "Elena acabou de colocar os cookies no forno...",
+    "Os cookies ficaram prontos e quentinhos!",
+    "Tudo embalado no saquinho da Doce Elena!"
+  ];
+
+  // Pré-carrega todas as imagens reais do site em segundo plano
+  const assetsToPreload = [
+    "logo.png", "Hero1.png", "Hero2.png", "hero3.png",
+    "Lenita.png", "lenitatop.png", "ElenaV.png", "elenatop.png",
+    "be.png", "betop.png", "papai.png", "papaitop.png",
+    "amendoim1.png", "amendoim2.png", "amendoim3.png",
+    "branco1.png", "branco2.png", "chocolate1.png", "chocolate2.png", "chocolate3.png"
+  ];
+
+  let assetsDone = 0;
+  assetsToPreload.forEach((src) => {
+    const img = new Image();
+    img.onload = img.onerror = () => {
+      assetsDone++;
+    };
+    img.src = src;
+  });
+
+  let progress = 0;
+  const interval = setInterval(() => {
+    // Garante tempo suficiente para visualizar as 5 cenas da Elena + aguarda imagens
+    const targetCap = assetsDone >= assetsToPreload.length ? 100 : 88;
+    if (progress < targetCap) {
+      progress += 2;
+    }
+
+    barFill.style.width = `${progress}%`;
+    percentEl.textContent = `${progress}%`;
+
+    const stepIdx = Math.min(Math.floor(progress / 20), scenes.length - 1);
+    scenes.forEach((sc, idx) => sc.classList.toggle("active", idx === stepIdx));
+    captionEl.textContent = captions[stepIdx];
+
+    if (progress >= 100) {
+      clearInterval(interval);
+      setTimeout(() => {
+        preloader.classList.add("is-hidden");
+        document.body.classList.remove("is-loading");
+      }, 450);
+    }
+  }, 55);
+}
+
+/* ==========================================================================
+   2. NAVBAR & REVEALS
    ========================================================================== */
 function initNavbarAndReveals() {
   const navbar = document.getElementById("navbar");
@@ -100,275 +128,220 @@ function initNavbarAndReveals() {
 
   const menuBtn = document.getElementById("mobile-menu-btn");
   const navLinks = document.getElementById("nav-links");
-  menuBtn.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
+  menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+  navLinks.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => navLinks.classList.remove("open"));
   });
 
-  // Fecha menu mobile ao clicar em qualquer link
-  navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => navLinks.classList.remove("open"));
-  });
-
-  // Observador para revelação suave dos blocos
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-        }
+        if (entry.isIntersecting) entry.target.classList.add("is-visible");
       });
     },
     { threshold: 0.14 }
   );
-
   document.querySelectorAll(".reveal-on-scroll").forEach((el) => observer.observe(el));
 }
 
 /* ==========================================================================
-   2. MOTOR DE ANIMAÇÃO CONTÍNUA (60FPS LERP):
-      - HERO STICKY: Hero1.png -> Hero2.png -> hero3.png
-      - SABORES FULLSCREEN: Parallax e escala suave entre transições
+   3. MORDIDINHAS NO COOKIE DO HERO + GRÃOS/MIGALHAS ROLANDO PROS LADOS
    ========================================================================== */
-function initSmoothScrollCinema() {
+function initCookieBiteInteraction() {
+  const cookieBtn = document.getElementById("hero-cookie-btn");
+  const crumbLayer = document.getElementById("crumb-burst-layer");
+
+  const crumbColors = ["#6E3B23", "#4E2615", "#B56E32", "#3B1C10", "#D99452"];
+
+  cookieBtn.addEventListener("click", () => {
+    // Dispara o recuo elástico de mordida
+    cookieBtn.classList.remove("is-bitten");
+    void cookieBtn.offsetWidth;
+    cookieBtn.classList.add("is-bitten");
+
+    // Cria 16 grãos/migalhas que voam e rolam para a esquerda e direita
+    for (let i = 0; i < 16; i++) {
+      const grain = document.createElement("span");
+      grain.className = "cookie-crumb-grain";
+
+      const size = 6 + Math.random() * 10;
+      const side = i % 2 === 0 ? 1 : -1;
+      const tx = side * (90 + Math.random() * 170);
+      const ty = -40 + Math.random() * 140;
+      const rot = side * (160 + Math.random() * 240);
+      const color = crumbColors[Math.floor(Math.random() * crumbColors.length)];
+
+      grain.style.width = `${size}px`;
+      grain.style.height = `${size * 0.85}px`;
+      grain.style.backgroundColor = color;
+      grain.style.setProperty("--tx", `${tx.toFixed(0)}px`);
+      grain.style.setProperty("--ty", `${ty.toFixed(0)}px`);
+      grain.style.setProperty("--rot", `${rot.toFixed(0)}deg`);
+
+      crumbLayer.appendChild(grain);
+      setTimeout(() => grain.remove(), 980);
+    }
+  });
+}
+
+/* ==========================================================================
+   4. MOTOR DE ANIMAÇÃO 60FPS:
+      - HERO: Cookie gigante abrindo + Ingredientes subindo com a rolagem
+      - VITRINE DO VÍDEO: 1 cor fullscreen por vez + círculo expansivo + flutuação
+   ========================================================================== */
+function initCinemaScrollEngine() {
   const heroSection = document.getElementById("hero");
   const frame1 = document.getElementById("hero-frame-1");
   const frame2 = document.getElementById("hero-frame-2");
   const frame3 = document.getElementById("hero-frame-3");
-  const sequenceStack = document.getElementById("hero-sequence-stack");
-  const heroGlow = document.getElementById("hero-glow");
   const revealText = document.getElementById("hero-reveal-text");
   const topLine = document.getElementById("hero-line-top");
   const bottomLine = document.getElementById("hero-line-bottom");
-  const badgeLeft = document.getElementById("badge-left");
-  const badgeRight = document.getElementById("badge-right");
   const progressFill = document.getElementById("hero-progress-fill");
   const scrollHint = document.getElementById("hero-scroll-hint");
-  const heroBottomBar = document.getElementById("hero-bottom-bar");
-  const heroParticles = document.querySelectorAll(".float-img");
+  const heroFloatImgs = document.querySelectorAll(".float-img");
 
-  const flavorSlides = Array.from(document.querySelectorAll(".flavor-slide"));
+  // Elementos da vitrine fullscreen (exatamente como no vídeo)
+  const videoWrapper = document.getElementById("video-showcase-wrapper");
+  const videoLayers = Array.from(document.querySelectorAll(".video-flavor-layer"));
+  const videoDots = Array.from(document.querySelectorAll(".v-dot"));
+  const allVideoIngredients = Array.from(document.querySelectorAll(".v-ing"));
 
-  let targetHeroProgress = 0;
-  let currentHeroProgress = 0;
+  let currentHeroP = 0;
+  let currentVideoP = 0;
 
-  let mouseX = 0;
-  let mouseY = 0;
-  let currentMouseX = 0;
-  let currentMouseY = 0;
-
-  window.addEventListener("mousemove", (e) => {
-    mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-  }, { passive: true });
-
-  function clamp(val, min, max) {
-    return Math.min(Math.max(val, min), max);
+  function clamp(v, min, max) {
+    return Math.min(Math.max(v, min), max);
   }
 
-  function smoothStep(edge0, edge1, x) {
-    const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+  function smoothStep(e0, e1, x) {
+    const t = clamp((x - e0) / (e1 - e0), 0, 1);
     return t * t * (3 - 2 * t);
   }
 
-  function animateLoop() {
-    // Calcula progresso alvo do Hero Sticky
+  function tick(now) {
+    const timeSec = now * 0.001;
+
+    // ----------------------------------------------------------------------
+    // A. HERO STICKY: COOKIE GIGANTE ABRINDO + INGREDIENTES SUBINDO NO SCROLL
+    // ----------------------------------------------------------------------
     const heroRect = heroSection.getBoundingClientRect();
-    const scrollable = Math.max(heroSection.offsetHeight - window.innerHeight, 1);
-    targetHeroProgress = clamp(-heroRect.top / scrollable, 0, 1);
+    const heroScrollable = Math.max(heroSection.offsetHeight - window.innerHeight, 1);
+    const targetHeroP = clamp(-heroRect.top / heroScrollable, 0, 1);
+    currentHeroP += (targetHeroP - currentHeroP) * 0.095;
 
-    // Interpolação suave (inércia)
-    currentHeroProgress += (targetHeroProgress - currentHeroProgress) * 0.095;
-    currentMouseX += (mouseX - currentMouseX) * 0.08;
-    currentMouseY += (mouseY - currentMouseY) * 0.08;
-
-    const p = currentHeroProgress;
-
-    // Crossfade cinematográfico entre Hero1 -> Hero2 -> hero3
-    // 0.00 a 0.42: Hero1 predomina e começa a dissolver suavemente para Hero2
+    const p = currentHeroP;
     const fade1to2 = smoothStep(0.18, 0.48, p);
-    // 0.52 a 0.82: Hero2 dissolve suavemente para hero3 (cookie totalmente aberto)
     const fade2to3 = smoothStep(0.52, 0.82, p);
 
-    const op1 = 1 - fade1to2;
-    const op2 = fade1to2 * (1 - fade2to3);
-    const op3 = fade2to3;
+    frame1.style.opacity = (1 - fade1to2).toFixed(3);
+    frame1.style.transform = `scale(${(0.98 + fade1to2 * 0.07).toFixed(4)})`;
 
-    // Micro-escala e abertura elástica para dar sensação física do chocolate esticando
-    const scale1 = 0.96 + fade1to2 * 0.08;
-    const scale2 = 0.95 + fade1to2 * 0.07 + fade2to3 * 0.06;
-    const scale3 = 0.94 + fade2to3 * 0.14;
+    frame2.style.opacity = (fade1to2 * (1 - fade2to3)).toFixed(3);
+    frame2.style.transform = `scale(${(0.97 + fade1to2 * 0.06 + fade2to3 * 0.05).toFixed(4)})`;
 
-    frame1.style.opacity = op1.toFixed(3);
-    frame1.style.transform = `scale(${scale1.toFixed(4)}) rotate(${(-fade1to2 * 2).toFixed(2)}deg)`;
+    frame3.style.opacity = fade2to3.toFixed(3);
+    frame3.style.transform = `scale(${(0.96 + fade2to3 * 0.12).toFixed(4)})`;
 
-    frame2.style.opacity = op2.toFixed(3);
-    frame2.style.transform = `scale(${scale2.toFixed(4)}) scaleX(${(0.96 + fade1to2 * 0.06).toFixed(4)})`;
+    topLine.style.transform = `translateY(${(-p * 62).toFixed(1)}px)`;
+    bottomLine.style.transform = `translateY(${(p * 62).toFixed(1)}px)`;
 
-    frame3.style.opacity = op3.toFixed(3);
-    frame3.style.transform = `scale(${scale3.toFixed(4)}) scaleX(${(0.95 + fade2to3 * 0.07).toFixed(4)})`;
-
-    // Leve flutuação 3D no conjunto do cookie
-    const tiltX = -currentMouseY * 5;
-    const tiltY = currentMouseX * 5;
-    sequenceStack.style.transform = `perspective(900px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
-
-    // Halo dourado cresce conforme o cookie abre
-    heroGlow.style.transform = `scale(${(0.85 + p * 0.45).toFixed(3)})`;
-    heroGlow.style.opacity = (0.45 + p * 0.55).toFixed(3);
-
-    // Tipografia gigante abre caminho no scroll
-    topLine.style.transform = `translateY(${(-p * 54).toFixed(1)}px)`;
-    bottomLine.style.transform = `translateY(${(p * 54).toFixed(1)}px)`;
-
-    // Texto central surge suavemente
-    const centerReveal = smoothStep(0.25, 0.65, p);
+    const centerReveal = smoothStep(0.24, 0.65, p);
     revealText.style.opacity = centerReveal.toFixed(3);
     revealText.style.transform = `scale(${(0.86 + centerReveal * 0.14).toFixed(3)})`;
 
-    // Selos laterais acompanham com parallax
-    badgeLeft.style.transform = `translate(${(-p * 26).toFixed(1)}px, ${(-p * 14).toFixed(1)}px) rotate(${(-8 - p * 4).toFixed(1)}deg)`;
-    badgeRight.style.transform = `translate(${(p * 26).toFixed(1)}px, ${(p * 14).toFixed(1)}px) rotate(${(7 + p * 4).toFixed(1)}deg)`;
-
-    // Ingredientes flutuantes respondem ao scroll + mouse
-    heroParticles.forEach((el) => {
-      const speed = parseFloat(el.dataset.speed || "0.05");
+    // Ingredientes subindo junto com a rolagem + balanço leve
+    heroFloatImgs.forEach((el, idx) => {
+      const rise = parseFloat(el.dataset.rise || "200");
+      const sway = parseFloat(el.dataset.sway || "25");
       const baseRot = parseFloat(el.dataset.rot || "0");
-      const moveX = currentMouseX * speed * 420 + (speed > 0 ? p * 35 : -p * 35);
-      const moveY = currentMouseY * speed * 420 - p * 65;
-      const rot = baseRot + p * (speed > 0 ? 28 : -28);
-      el.style.transform = `translate3d(${moveX.toFixed(1)}px, ${moveY.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`;
+
+      const yUp = -p * rise + Math.sin(timeSec * 1.4 + idx) * 10;
+      const xSway = Math.sin(p * Math.PI + idx) * sway + Math.cos(timeSec * 1.1 + idx) * 8;
+      const rot = baseRot + p * (sway > 0 ? 32 : -32);
+
+      el.style.transform = `translate3d(${xSway.toFixed(1)}px, ${yUp.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`;
     });
 
-    // Barra de progresso inferior do Hero
     progressFill.style.width = `${Math.round(p * 100)}%`;
     if (p < 0.35) {
-      scrollHint.textContent = "Role devagar para abrir o cookie";
+      scrollHint.textContent = "Role para abrir • Clique no cookie para morder";
     } else if (p < 0.85) {
       scrollHint.textContent = "Olha esse chocolate esticando...";
     } else {
       scrollHint.textContent = "Cookie aberto! Continue descendo";
     }
-    heroBottomBar.style.opacity = p > 0.96 ? "0" : "1";
 
-    // Animação suave dentro de cada seção de sabor (Lenita, Velvet, Chocolatudo, Papai)
-    const vh = window.innerHeight;
-    flavorSlides.forEach((slide) => {
-      const rect = slide.getBoundingClientRect();
-      // -1 abaixo da tela, 0 bem centralizado, +1 acima da tela
-      const progress = clamp((vh * 0.5 - (rect.top + rect.height * 0.5)) / vh, -1, 1);
-      const absDist = Math.abs(progress);
+    // ----------------------------------------------------------------------
+    // B. VITRINE FULLSCREEN DO VÍDEO: 1 COR POR VEZ + CÍRCULO EXPANSIVO
+    // ----------------------------------------------------------------------
+    const vRect = videoWrapper.getBoundingClientRect();
+    const vScrollable = Math.max(videoWrapper.offsetHeight - window.innerHeight, 1);
+    const targetVideoP = clamp(-vRect.top / vScrollable, 0, 1);
+    currentVideoP += (targetVideoP - currentVideoP) * 0.11;
 
-      const bgWord = slide.querySelector(".flavor-bg-word");
-      const tower = slide.querySelector(".cookie-tower-wrap");
-      const caption = slide.querySelector(".flavor-caption");
-      const garnishes = slide.querySelectorAll(".flavor-garnish");
+    // 3 transições entre os 4 sabores:
+    // t1: Lenita -> Elena Velvet (0.14 a 0.36)
+    // t2: Elena Velvet -> Chocolatudo do Bê (0.44 a 0.66)
+    // t3: Chocolatudo do Bê -> Favorito do Papai (0.74 a 0.96)
+    const t1 = smoothStep(0.14, 0.36, currentVideoP);
+    const t2 = smoothStep(0.44, 0.66, currentVideoP);
+    const t3 = smoothStep(0.74, 0.96, currentVideoP);
 
-      if (bgWord) {
-        const dir = parseFloat(bgWord.dataset.parallaxX || "80");
-        bgWord.style.transform = `translate3d(calc(-50% + ${(progress * dir).toFixed(1)}px), -50%, 0)`;
+    const transitions = [1, t1, t2, t3];
+
+    videoLayers.forEach((layer, idx) => {
+      const prog = transitions[idx];
+      if (idx > 0) {
+        // Círculo expande de 0% até 150% cobrindo 100% da tela com a cor do próximo cookie
+        const radius = (prog * 150).toFixed(2);
+        layer.style.clipPath = `circle(${radius}% at 50% 50%)`;
       }
 
-      if (tower) {
-        const scale = 1.05 - absDist * 0.16;
-        const yShift = progress * -32;
-        const tilt = progress * 4;
-        tower.style.transform = `translate3d(0, ${yShift.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${tilt.toFixed(2)}deg)`;
+      const bgTitle = layer.querySelector(".video-bg-title");
+      const cookieCenter = layer.querySelector(".video-cookie-center");
+
+      if (bgTitle) {
+        const dir = parseFloat(bgTitle.dataset.dir || "1");
+        const xShift = (1 - prog) * 90 * dir;
+        bgTitle.style.transform = `translate3d(calc(-50% + ${xShift.toFixed(1)}px), -50%, 0)`;
       }
 
-      if (caption) {
-        const capOpacity = clamp(1.15 - absDist * 0.85, 0.25, 1);
-        const capY = progress * -18;
-        caption.style.opacity = capOpacity.toFixed(3);
-        caption.style.transform = `translate3d(0, ${capY.toFixed(1)}px, 0)`;
+      if (cookieCenter) {
+        const scale = 0.84 + prog * 0.16;
+        const yRise = (1 - prog) * 70;
+        cookieCenter.style.transform = `translate3d(0, ${yRise.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
       }
-
-      garnishes.forEach((g) => {
-        const fSpeed = parseFloat(g.dataset.floatSpeed || "30");
-        const gy = progress * fSpeed * -1.8;
-        const gRot = progress * fSpeed * 0.7;
-        g.style.transform = `translate3d(0, ${gy.toFixed(1)}px, 0) rotate(${gRot.toFixed(1)}deg)`;
-      });
     });
 
-    requestAnimationFrame(animateLoop);
+    // Atualiza bolinha ativa do sabor atual
+    let activeSlide = 0;
+    if (t3 > 0.5) activeSlide = 3;
+    else if (t2 > 0.5) activeSlide = 2;
+    else if (t1 > 0.5) activeSlide = 1;
+    videoDots.forEach((dot, i) => dot.classList.toggle("active", i === activeSlide));
+
+    // Ingredientes voando lentamente para o alto/baixo e balançando para os lados
+    allVideoIngredients.forEach((ing) => {
+      const phase = parseFloat(ing.dataset.phase || "0");
+      const ampX = parseFloat(ing.dataset.ampX || "22");
+      const ampY = parseFloat(ing.dataset.ampY || "24");
+
+      const floatX = Math.sin(timeSec * 0.95 + phase) * ampX;
+      const floatY = Math.cos(timeSec * 0.85 + phase) * ampY;
+      const floatRot = Math.sin(timeSec * 0.7 + phase) * 14;
+
+      ing.style.transform = `translate3d(${floatX.toFixed(1)}px, ${floatY.toFixed(1)}px, 0) rotate(${floatRot.toFixed(1)}deg)`;
+    });
+
+    requestAnimationFrame(tick);
   }
 
-  requestAnimationFrame(animateLoop);
+  requestAnimationFrame(tick);
 }
 
 /* ==========================================================================
-   3. FORNADA DA SEMANA (CARDS COM FOTOS REAIS + CRONÔMETRO AO VIVO)
-   ========================================================================== */
-function initWeeklyDrop() {
-  const track = document.getElementById("drop-cards-track");
-
-  const cardsHTML = COOKIES_DATA.map((cookie) => `
-    <div class="drop-card">
-      <div class="drop-card-img">
-        <img src="${cookie.stackedImg}" alt="${cookie.name}" />
-      </div>
-      <div>
-        <h3>${cookie.name}</h3>
-        <p>${cookie.shortDesc}</p>
-      </div>
-      <div class="drop-card-footer">
-        <span class="drop-price">R$ ${cookie.price.toFixed(2).replace(".", ",")}</span>
-        <button class="btn-add-drop" data-id="${cookie.id}">
-          + Na Caixa
-        </button>
-      </div>
-    </div>
-  `).join("");
-
-  const promoCardHTML = `
-    <div class="drop-promo-card">
-      <div>
-        <span class="eyebrow-gold">ENCOMENDA ESPECIAL</span>
-        <h3>MONTE SUA CAIXA PRESENTE</h3>
-        <p style="margin-top:0.8rem;font-size:0.9rem;opacity:0.92;">
-          Combine os 4 sabores do cardápio em caixas de 2, 4 ou 6 cookies fresquinhos!
-        </p>
-      </div>
-      <a href="#caixa" class="btn-pill btn-checkout">
-        MONTAR AGORA →
-      </a>
-    </div>
-  `;
-
-  track.innerHTML = cardsHTML + promoCardHTML;
-
-  document.getElementById("drop-prev").addEventListener("click", () => {
-    track.scrollBy({ left: -310, behavior: "smooth" });
-  });
-  document.getElementById("drop-next").addEventListener("click", () => {
-    track.scrollBy({ left: 310, behavior: "smooth" });
-  });
-
-  track.addEventListener("click", (e) => {
-    const btn = e.target.closest(".btn-add-drop");
-    if (!btn) return;
-    addCookieToBox(btn.dataset.id);
-    document.getElementById("caixa").scrollIntoView({ behavior: "smooth" });
-  });
-
-  // Cronômetro regressivo ao vivo
-  let remainingSeconds = 3 * 86400 + 14 * 3600 + 42 * 60 + 19;
-  setInterval(() => {
-    if (remainingSeconds > 0) remainingSeconds--;
-    const d = Math.floor(remainingSeconds / 86400);
-    const h = Math.floor((remainingSeconds % 86400) / 3600);
-    const m = Math.floor((remainingSeconds % 3600) / 60);
-    const s = remainingSeconds % 60;
-
-    document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
-    document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
-    document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
-    document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
-  }, 1000);
-}
-
-/* ==========================================================================
-   4. JOGO INTERATIVO "DEU MATCH?" (ARRASTAR CARDS COM FOTOS REAIS)
+   5. JOGO INTERATIVO "DEU MATCH?"
    ========================================================================== */
 function initMatchGame() {
   const deckFlavors = [...COOKIES_DATA];
@@ -380,7 +353,6 @@ function initMatchGame() {
 
   let currentIndex = 0;
   let likedCookies = [];
-
   totalNumEl.textContent = deckFlavors.length;
 
   function updateLikedTray() {
@@ -407,7 +379,7 @@ function initMatchGame() {
       const winner = likedCookies[0] || deckFlavors[0];
       deckEl.innerHTML = `
         <div class="match-result-card">
-          <span class="pill-tag" style="background:#FFD166;color:#3B1C10;">♥ COMBINOU 100%</span>
+          <span class="pill-tag" style="background:#FFD166;color:#3B1C10;padding:4px 12px;border-radius:999px;font-weight:800;font-size:0.72rem;">♥ COMBINOU 100%</span>
           <div class="match-result-art">
             <img src="${winner.topImg}" alt="${winner.name}" />
           </div>
@@ -421,11 +393,8 @@ function initMatchGame() {
         </div>
       `;
       document.getElementById("match-add-box-btn").addEventListener("click", () => {
-        if (likedCookies.length > 0) {
-          likedCookies.forEach((c) => addCookieToBox(c.id));
-        } else {
-          addCookieToBox(winner.id);
-        }
+        if (likedCookies.length > 0) likedCookies.forEach((c) => addCookieToBox(c.id));
+        else addCookieToBox(winner.id);
         document.getElementById("caixa").scrollIntoView({ behavior: "smooth" });
       });
       return;
@@ -446,7 +415,7 @@ function initMatchGame() {
       card.innerHTML = `
         <span class="swipe-stamp stamp-like">QUERO!</span>
         <span class="swipe-stamp stamp-nope">PASSO</span>
-        <span class="flavor-tag">SABOR ${i + 1} DE ${deckFlavors.length} • R$ ${cookie.price.toFixed(2).replace(".", ",")}</span>
+        <span class="flavor-tag">SABOR ${i + 1} DE ${deckFlavors.length}</span>
         <div class="swipe-card-art">
           <img src="${cookie.stackedImg}" alt="${cookie.name}" />
         </div>
@@ -456,10 +425,7 @@ function initMatchGame() {
         </div>
       `;
 
-      if (isTop) {
-        attachDragHandlers(card, cookie);
-      }
-
+      if (isTop) attachDragHandlers(card, cookie);
       deckEl.appendChild(card);
     }
   }
@@ -514,12 +480,9 @@ function initMatchGame() {
       if (!dragging) return;
       dragging = false;
       card.style.transition = "transform 0.3s ease, opacity 0.3s ease";
-
-      if (deltaX > 95) {
-        completeSwipe("right", cookie, card);
-      } else if (deltaX < -95) {
-        completeSwipe("left", cookie, card);
-      } else {
+      if (deltaX > 95) completeSwipe("right", cookie, card);
+      else if (deltaX < -95) completeSwipe("left", cookie, card);
+      else {
         card.style.transform = "translateX(0) rotate(0deg)";
         likeStamp.style.opacity = 0;
         nopeStamp.style.opacity = 0;
@@ -530,7 +493,6 @@ function initMatchGame() {
     card.addEventListener("mousedown", onDown);
     window.addEventListener("mousemove", onMove);
     window.addEventListener("mouseup", onUp);
-
     card.addEventListener("touchstart", onDown, { passive: true });
     card.addEventListener("touchmove", onMove, { passive: true });
     card.addEventListener("touchend", onUp);
@@ -538,16 +500,12 @@ function initMatchGame() {
 
   document.getElementById("btn-swipe-left").addEventListener("click", () => {
     const topCard = deckEl.querySelector(".swipe-card:last-child");
-    if (currentIndex < deckFlavors.length) {
-      completeSwipe("left", deckFlavors[currentIndex], topCard);
-    }
+    if (currentIndex < deckFlavors.length) completeSwipe("left", deckFlavors[currentIndex], topCard);
   });
 
   document.getElementById("btn-swipe-right").addEventListener("click", () => {
     const topCard = deckEl.querySelector(".swipe-card:last-child");
-    if (currentIndex < deckFlavors.length) {
-      completeSwipe("right", deckFlavors[currentIndex], topCard);
-    }
+    if (currentIndex < deckFlavors.length) completeSwipe("right", deckFlavors[currentIndex], topCard);
   });
 
   document.getElementById("reset-match-btn").addEventListener("click", () => {
@@ -561,7 +519,7 @@ function initMatchGame() {
 }
 
 /* ==========================================================================
-   5. MONTE SUA CAIXA INTERATIVA (COM VISTA DE CIMA REAL + SOMA EXATA)
+   6. MONTE SUA CAIXA
    ========================================================================== */
 let boxCapacity = 4;
 let selectedBoxItems = [];
@@ -578,11 +536,9 @@ function addCookieToBox(cookieId) {
   if (!cookie) return;
 
   if (selectedBoxItems.length >= boxCapacity) {
-    if (boxCapacity === 2) {
-      setBoxSize(4);
-    } else if (boxCapacity === 4) {
-      setBoxSize(6);
-    } else {
+    if (boxCapacity === 2) setBoxSize(4);
+    else if (boxCapacity === 4) setBoxSize(6);
+    else {
       showToast("Sua caixa de 6 cookies já está completa!");
       return;
     }
@@ -605,11 +561,9 @@ function setBoxSize(size) {
   if (selectedBoxItems.length > boxCapacity) {
     selectedBoxItems = selectedBoxItems.slice(0, boxCapacity);
   }
-
   document.querySelectorAll(".size-tab").forEach((tab) => {
     tab.classList.toggle("active", Number(tab.dataset.size) === size);
   });
-
   renderBoxUI();
 }
 
@@ -619,13 +573,12 @@ function renderBoxUI() {
   const statusBar = document.getElementById("box-status-bar");
   const statusLabel = document.getElementById("box-status-label");
   const statusSub = document.getElementById("box-status-sub");
-  const finishBtn = document.getElementById("btn-finish-box");
+  const checkoutBtn = document.getElementById("btn-open-checkout");
   const navCount = document.getElementById("nav-box-count");
 
   navCount.textContent = selectedBoxItems.length;
   frame.dataset.cols = boxCapacity === 6 ? "3" : "2";
 
-  // Renderiza slots da caixa com as fotos reais de vista de cima (lenitatop, elenatop, betop, papaitop)
   let slotsHTML = "";
   for (let i = 0; i < boxCapacity; i++) {
     const cookieId = selectedBoxItems[i];
@@ -643,7 +596,6 @@ function renderBoxUI() {
   }
   frame.innerHTML = slotsHTML;
 
-  // Renderiza lista de sabores com vista de cima + preço individual
   listEl.innerHTML = COOKIES_DATA.map((cookie) => {
     const qty = selectedBoxItems.filter((id) => id === cookie.id).length;
     return `
@@ -673,30 +625,27 @@ function renderBoxUI() {
   if (missing === 0) {
     statusBar.classList.add("ready");
     statusLabel.textContent = `CAIXA COMPLETA! • R$ ${total.toFixed(2).replace(".", ",")}`;
-    statusSub.textContent = `Caixa com ${boxCapacity} cookies pronta para envio`;
-    finishBtn.disabled = false;
+    statusSub.textContent = `Pronta para finalizar o pedido`;
+    checkoutBtn.disabled = false;
   } else {
     statusBar.classList.remove("ready");
     statusLabel.textContent = `FALTAM ${missing} ${missing === 1 ? "COOKIE" : "COOKIES"}`;
     statusSub.textContent = selectedBoxItems.length > 0
       ? `Subtotal atual: R$ ${total.toFixed(2).replace(".", ",")}`
       : `Escolha ${boxCapacity} sabores ao lado`;
-    finishBtn.disabled = true;
+    checkoutBtn.disabled = true;
   }
 }
 
 function initBoxBuilder() {
   document.querySelectorAll(".size-tab").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      setBoxSize(Number(tab.dataset.size));
-    });
+    tab.addEventListener("click", () => setBoxSize(Number(tab.dataset.size)));
   });
 
   document.getElementById("cookie-box-frame").addEventListener("click", (e) => {
     const slot = e.target.closest(".box-slot.filled");
     if (!slot) return;
-    const idx = Number(slot.dataset.slotIndex);
-    selectedBoxItems.splice(idx, 1);
+    selectedBoxItems.splice(Number(slot.dataset.slotIndex), 1);
     renderBoxUI();
   });
 
@@ -708,133 +657,258 @@ function initBoxBuilder() {
     if (action === "dec") removeOneCookieFromBox(id);
   });
 
-  document.querySelectorAll("[data-add-flavor]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      addCookieToBox(btn.dataset.addFlavor);
-      document.getElementById("caixa").scrollIntoView({ behavior: "smooth" });
-    });
-  });
-
   document.getElementById("clear-box-btn").addEventListener("click", () => {
     selectedBoxItems = [];
     renderBoxUI();
-  });
-
-  document.getElementById("btn-finish-box").addEventListener("click", () => {
-    const counts = {};
-    selectedBoxItems.forEach((id) => {
-      const c = COOKIES_DATA.find((item) => item.id === id);
-      counts[c.name] = (counts[c.name] || 0) + 1;
-    });
-
-    const total = calculateBoxTotal();
-    const summaryLines = Object.entries(counts)
-      .map(([name, qty]) => `• ${qty}x ${name}`)
-      .join("\n");
-
-    const message =
-      `Oi Elena! 🍪🎀 Montei minha caixa pelo site da *Doce Elena*:\n\n` +
-      `*Caixa com ${boxCapacity} Cookies — Total: R$ ${total.toFixed(2).replace(".", ",")}*\n` +
-      `${summaryLines}\n\n` +
-      `Qual a previsão de entrega/retirada?`;
-
-    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    window.open(waUrl, "_blank", "noopener");
   });
 
   renderBoxUI();
 }
 
 /* ==========================================================================
-   6. CARROSSEL 3D EM LEQUE ("FEITO COM AFETO") + ARRASTE TOUCH/MOUSE
+   7. GERADOR DE PAYLOAD PIX EMV (PADRÃO BANCO CENTRAL + CRC16)
+      Chave Aleatória: 602f1934-d35a-4e4a-97e1-3cf535231e02
    ========================================================================== */
-function initFanCarousel() {
-  const stage = document.getElementById("fan-stage");
-  const dotsWrap = document.getElementById("fan-dots");
-  let activeIdx = 2;
+function formatEMVField(id, value) {
+  const len = String(value.length).padStart(2, "0");
+  return `${id}${len}${value}`;
+}
 
-  function renderFan() {
-    stage.innerHTML = "";
-    dotsWrap.innerHTML = "";
-
-    VIRAL_CARDS.forEach((item, idx) => {
-      const offset = idx - activeIdx;
-      const abs = Math.abs(offset);
-
-      const card = document.createElement("div");
-      card.className = "fan-card";
-      card.style.background = item.bg;
-
-      const translateX = offset * 175;
-      const translateY = abs * abs * 18;
-      const rotateZ = offset * 8;
-      const scale = Math.max(1 - abs * 0.08, 0.72);
-
-      card.style.transform = `translateX(${translateX}px) translateY(${translateY}px) rotate(${rotateZ}deg) scale(${scale})`;
-      card.style.zIndex = 10 - abs;
-      card.style.opacity = abs > 2 ? "0" : "1";
-
-      card.innerHTML = `
-        <span class="fan-card-badge">${item.badge}</span>
-        <p class="fan-card-quote">${item.quote}</p>
-        <span class="fan-card-author">${item.author}</span>
-      `;
-
-      card.addEventListener("click", () => {
-        activeIdx = idx;
-        renderFan();
-      });
-
-      stage.appendChild(card);
-
-      const dot = document.createElement("button");
-      dot.className = `fan-dot ${idx === activeIdx ? "active" : ""}`;
-      dot.setAttribute("aria-label", `Slide ${idx + 1}`);
-      dot.addEventListener("click", () => {
-        activeIdx = idx;
-        renderFan();
-      });
-      dotsWrap.appendChild(dot);
-    });
+function computeCRC16(payload) {
+  let crc = 0xFFFF;
+  for (let i = 0; i < payload.length; i++) {
+    crc ^= payload.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++) {
+      if ((crc & 0x8000) !== 0) {
+        crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+      } else {
+        crc = (crc << 1) & 0xFFFF;
+      }
+    }
   }
+  return crc.toString(16).toUpperCase().padStart(4, "0");
+}
 
-  document.getElementById("fan-prev").addEventListener("click", () => {
-    activeIdx = (activeIdx - 1 + VIRAL_CARDS.length) % VIRAL_CARDS.length;
-    renderFan();
+function generatePixPayload(amount, txid) {
+  const gui = formatEMVField("00", "br.gov.bcb.pix");
+  const key = formatEMVField("01", PIX_RANDOM_KEY);
+  const merchantAccountInfo = formatEMVField("26", gui + key);
+
+  const amountStr = amount.toFixed(2);
+  const additionalData = formatEMVField("62", formatEMVField("05", txid));
+
+  const rawPayload =
+    formatEMVField("00", "01") +
+    merchantAccountInfo +
+    formatEMVField("52", "0000") +
+    formatEMVField("53", "986") +
+    formatEMVField("54", amountStr) +
+    formatEMVField("58", "BR") +
+    formatEMVField("59", MERCHANT_NAME.slice(0, 25)) +
+    formatEMVField("60", MERCHANT_CITY.slice(0, 15)) +
+    additionalData +
+    "6304";
+
+  return rawPayload + computeCRC16(rawPayload);
+}
+
+/* ==========================================================================
+   8. CHECKOUT ESTILO MERCADO LIVRE / SHOPEE + QR CODE PIX
+   ========================================================================== */
+function initCheckoutSystem() {
+  const modal = document.getElementById("checkout-modal");
+  const closeBtn = document.getElementById("close-checkout-btn");
+  const openBtnBox = document.getElementById("btn-open-checkout");
+  const openBtnNav = document.getElementById("nav-open-checkout");
+
+  const formEl = document.getElementById("checkout-form");
+  const pixViewEl = document.getElementById("checkout-pix-view");
+  const stepInd1 = document.getElementById("step-ind-1");
+  const stepInd2 = document.getElementById("step-ind-2");
+
+  const cpfInput = document.getElementById("cust-cpf");
+  const waInput = document.getElementById("cust-whatsapp");
+  const cepInput = document.getElementById("cust-cep");
+
+  let lastOrderSummaryText = "";
+
+  // Máscara de CPF
+  cpfInput.addEventListener("input", (e) => {
+    let v = e.target.value.replace(/\D/g, "").slice(0, 11);
+    v = v.replace(/(\d{3})(\d)/, "$1.$2");
+    v = v.replace(/(\d{3})(\d)/, "$1.$2");
+    v = v.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+    e.target.value = v;
   });
 
-  document.getElementById("fan-next").addEventListener("click", () => {
-    activeIdx = (activeIdx + 1) % VIRAL_CARDS.length;
-    renderFan();
+  // Máscara de WhatsApp
+  waInput.addEventListener("input", (e) => {
+    let v = e.target.value.replace(/\D/g, "").slice(0, 11);
+    if (v.length > 2) v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+    if (v.length > 10) v = `${v.slice(0, 10)}-${v.slice(10)}`;
+    e.target.value = v;
   });
 
-  // Suporte a swipe no celular dentro do leque 3D
-  let fanStartX = 0;
-  stage.addEventListener("touchstart", (e) => {
-    fanStartX = e.touches[0].clientX;
-  }, { passive: true });
-  stage.addEventListener("touchend", (e) => {
-    const diff = e.changedTouches[0].clientX - fanStartX;
-    if (diff > 45) {
-      activeIdx = (activeIdx - 1 + VIRAL_CARDS.length) % VIRAL_CARDS.length;
-      renderFan();
-    } else if (diff < -45) {
-      activeIdx = (activeIdx + 1) % VIRAL_CARDS.length;
-      renderFan();
+  // Busca automática de endereço pelo CEP (ViaCEP)
+  cepInput.addEventListener("input", async (e) => {
+    let v = e.target.value.replace(/\D/g, "").slice(0, 8);
+    if (v.length > 5) e.target.value = `${v.slice(0, 5)}-${v.slice(5)}`;
+    else e.target.value = v;
+
+    if (v.length === 8) {
+      try {
+        const res = await fetch(`https://viacep.com.br/ws/${v}/json/`);
+        const data = await res.json();
+        if (!data.erro) {
+          if (data.localidade) document.getElementById("cust-city").value = data.localidade;
+          if (data.logradouro) document.getElementById("cust-street").value = data.logradouro;
+          showToast("Endereço preenchido pelo CEP!");
+        }
+      } catch (_) {
+        // Ignora caso offline
+      }
     }
   });
 
-  renderFan();
+  function openCheckoutModal() {
+    if (selectedBoxItems.length === 0) {
+      document.getElementById("caixa").scrollIntoView({ behavior: "smooth" });
+      showToast("Escolha os sabores da sua caixa primeiro!");
+      return;
+    }
+
+    // Popula o resumo do pedido
+    const counts = {};
+    selectedBoxItems.forEach((id) => {
+      const c = COOKIES_DATA.find((item) => item.id === id);
+      if (!counts[c.id]) counts[c.id] = { cookie: c, qty: 0 };
+      counts[c.id].qty++;
+    });
+
+    const summaryItemsEl = document.getElementById("checkout-summary-items");
+    summaryItemsEl.innerHTML = Object.values(counts)
+      .map(({ cookie, qty }) => `
+        <div class="sum-item-line">
+          <span>${qty}x ${cookie.name}</span>
+          <strong>R$ ${(cookie.price * qty).toFixed(2).replace(".", ",")}</strong>
+        </div>
+      `)
+      .join("");
+
+    const total = calculateBoxTotal();
+    document.getElementById("sum-qty").textContent = `${selectedBoxItems.length} cookies`;
+    document.getElementById("sum-total-price").textContent = `R$ ${total.toFixed(2).replace(".", ",")}`;
+
+    // Reseta para etapa 1
+    formEl.hidden = false;
+    pixViewEl.hidden = true;
+    stepInd1.classList.add("active");
+    stepInd2.classList.remove("active");
+
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeCheckoutModal() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+  }
+
+  openBtnBox.addEventListener("click", openCheckoutModal);
+  openBtnNav.addEventListener("click", openCheckoutModal);
+  closeBtn.addEventListener("click", closeCheckoutModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeCheckoutModal();
+  });
+
+  // Submissão do formulário -> Gera QR Code PIX com valor exato
+  formEl.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("cust-name").value.trim();
+    const cpf = document.getElementById("cust-cpf").value.trim();
+    const email = document.getElementById("cust-email").value.trim();
+    const wa = document.getElementById("cust-whatsapp").value.trim();
+    const city = document.getElementById("cust-city").value.trim();
+    const street = document.getElementById("cust-street").value.trim();
+    const number = document.getElementById("cust-number").value.trim();
+    const complement = document.getElementById("cust-complement").value.trim();
+
+    const total = calculateBoxTotal();
+    const orderId = `DE${Math.floor(1000 + Math.random() * 9000)}`;
+    const pixCode = generatePixPayload(total, orderId);
+
+    // Gera imagem do QR Code PIX
+    const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=6&data=${encodeURIComponent(pixCode)}`;
+    document.getElementById("pix-qr-image").src = qrApiUrl;
+    document.getElementById("order-code-display").textContent = orderId;
+    document.getElementById("pix-exact-amount").textContent = `R$ ${total.toFixed(2).replace(".", ",")}`;
+    document.getElementById("pix-copy-paste-input").value = pixCode;
+
+    // Monta resumo completo para envio ao WhatsApp após pagamento
+    const counts = {};
+    selectedBoxItems.forEach((id) => {
+      const c = COOKIES_DATA.find((item) => item.id === id);
+      counts[c.name] = (counts[c.name] || 0) + 1;
+    });
+    const itemsText = Object.entries(counts)
+      .map(([n, q]) => `• ${q}x ${n}`)
+      .join("\n");
+
+    lastOrderSummaryText =
+      `🍪 *NOVO PEDIDO DOCE ELENA (#${orderId})*\n\n` +
+      `*Itens (${selectedBoxItems.length} cookies):*\n${itemsText}\n` +
+      `*Valor Total PIX:* R$ ${total.toFixed(2).replace(".", ",")}\n` +
+      `*Chave PIX:* ${PIX_RANDOM_KEY}\n\n` +
+      `*Dados do Cliente:*\n` +
+      `• Nome: ${name}\n` +
+      `• CPF: ${cpf}\n` +
+      `• E-mail: ${email}\n` +
+      `• WhatsApp: ${wa}\n\n` +
+      `*Endereço de Entrega:*\n` +
+      `• ${street}, nº ${number}${complement ? ` (${complement})` : ""} — ${city}\n\n` +
+      `Segue o comprovante do PIX!`;
+
+    formEl.hidden = true;
+    pixViewEl.hidden = false;
+    stepInd1.classList.remove("active");
+    stepInd2.classList.add("active");
+  });
+
+  document.getElementById("btn-back-to-form").addEventListener("click", () => {
+    formEl.hidden = false;
+    pixViewEl.hidden = true;
+    stepInd1.classList.add("active");
+    stepInd2.classList.remove("active");
+  });
+
+  document.getElementById("btn-copy-pix").addEventListener("click", async () => {
+    const input = document.getElementById("pix-copy-paste-input");
+    input.select();
+    try {
+      await navigator.clipboard.writeText(input.value);
+      showToast("Código PIX Copia e Cola copiado!");
+    } catch (_) {
+      document.execCommand("copy");
+      showToast("Código PIX copiado!");
+    }
+  });
+
+  document.getElementById("btn-confirm-pix-wa").addEventListener("click", () => {
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lastOrderSummaryText)}`;
+    window.open(url, "_blank", "noopener");
+  });
 }
 
 /* ==========================================================================
    INICIALIZAÇÃO GERAL
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
+  initElenaPreloader();
   initNavbarAndReveals();
-  initSmoothScrollCinema();
-  initWeeklyDrop();
+  initCookieBiteInteraction();
+  initCinemaScrollEngine();
   initMatchGame();
   initBoxBuilder();
-  initFanCarousel();
+  initCheckoutSystem();
 });
